@@ -1,0 +1,3172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDIA RACE LIVE BETTING</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    :root {
+      --bg-dark: #060b14;
+      --bg-card: #0d1627;
+      --bg-card-2: #15233d;
+      --border: #253b61;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --win-blue: #1d6fe8;
+      --win-blue-bg: rgba(29, 111, 232, 0.24);
+      --win-blue-border: #3b82f6;
+      --place-red: #e11d48;
+      --place-red-bg: rgba(225, 29, 72, 0.24);
+      --place-red-border: #fb7185;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #06b6d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #112140 0%, var(--bg-dark) 75%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 130px;
+    }
+
+    .hidden { display: none !important; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(90deg, #071936, #0b2447);
+      border-bottom: 1px solid #2b4c7e;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--win-blue), var(--accent-purple));
+      color: #fff;
+      font-weight: 900;
+      font-size: 10px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.7px;
+    }
+    .brand-title { font-size: 13px; font-weight: 900; letter-spacing: 0.3px; }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .tv-live-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fff;
+      border: 1px solid #f87171;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tv-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: pulseDot 1.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .stat-pill {
+      background: rgba(6, 11, 20, 0.75);
+      border: 1px solid #335c94;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+    }
+
+    .stat-pill strong { color: #38bdf8; }
+    .stat-pill.balance strong { color: #34d399; }
+    .stat-pill.exposure strong { color: #fbbf24; }
+
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--win-blue); color: #fff; }
+    .btn-green { background: var(--accent-green); color: #04130d; }
+    .btn-red { background: var(--place-red); color: #fff; }
+    .btn-amber { background: var(--accent-amber); color: #181002; }
+    .btn-purple { background: var(--accent-purple); color: #fff; }
+    .btn-cyan { background: var(--accent-cyan); color: #04181d; }
+    .btn-ghost { background: var(--bg-card-2); color: var(--text); border: 1px solid var(--border); }
+
+    .container { max-width: 1140px; margin: 10px auto; padding: 0 8px 0 6px; }
+
+    .left-shift-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 6px;
+      padding-right: 20px;
+    }
+
+    .left-shift-cell { padding-right: 22px !important; }
+
+    .watch-bar {
+      background: linear-gradient(90deg, #0b1a36, #142648);
+      border: 1px solid #38bdf8;
+      border-radius: 11px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .digital-watch {
+      background: #040914;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+
+    .tv-player-card {
+      background: #070d19;
+      border: 2px solid #ef4444;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .tv-player-header {
+      background: linear-gradient(90deg, #7f1d1d, #1e1b4b);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .tv-channel-tabs { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+
+    .tv-chan-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tv-chan-btn.active {
+      background: #ef4444;
+      color: #fff;
+      border-color: #fca5a5;
+    }
+
+    .tv-viewport {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 400px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tv-viewport iframe,
+    .tv-viewport video { width: 100%; height: 100%; border: none; background: #000; }
+
+    .auth-wrapper {
+      max-width: 430px;
+      margin: 24px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab {
+      padding: 8px;
+      text-align: center;
+      border-radius: 8px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--win-blue);
+      border-color: var(--win-blue-border);
+      color: #fff;
+    }
+
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      touch-action: manipulation;
+    }
+
+    .wallet-drawer {
+      background: var(--bg-card);
+      border: 2px solid #38bdf8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pay-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+
+    .pay-mode-btn {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pay-mode-btn.active {
+      background: #1d6fe8;
+      border-color: #93c5fd;
+      color: #fff;
+    }
+
+    .detail-copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #071124;
+      border: 1px solid #2b4c7e;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .qr-preview-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .qr-preview-box img {
+      max-width: 170px;
+      max-height: 170px;
+      display: block;
+      margin: 6px auto 0;
+      border-radius: 6px;
+    }
+
+    .venue-time-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .country-strip {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .country-tab {
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: #cbd5e1;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      border: 1px solid #94a3b8;
+    }
+
+    .country-tab.active {
+      background: #0b2447;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .venue-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, rgba(29, 111, 232, 0.25), rgba(6, 182, 212, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .venue-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .race-num-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .race-num-btn {
+      min-width: 44px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: var(--bg-card-2);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .race-num-btn:hover {
+      border-color: #38bdf8;
+      background: #1d3257;
+    }
+
+    .race-num-btn.active {
+      background: var(--win-blue);
+      color: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    .time-boxes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .time-box {
+      min-width: 78px;
+      background: #cbd5e1;
+      color: #0f172a;
+      border: 2px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .time-box:hover {
+      border-color: #38bdf8;
+      background: #e2e8f0;
+    }
+
+    .time-box.active {
+      background: #1d6fe8;
+      color: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    .time-box-clock { font-size: 14px; font-weight: 900; line-height: 1.2; }
+    .time-box-meta { font-size: 10px; font-weight: 800; margin-top: 2px; opacity: 0.9; }
+
+    .badge-status {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .st-PRE { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    .st-LIVE { background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid #10b981; }
+    .st-GO { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid #ef4444; }
+    .st-SETTLED { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid #a855f7; }
+
+    .board-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .board-header-meta {
+      padding: 8px 12px;
+      background: var(--bg-card-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inline-step-bar {
+      padding: 6px 10px;
+      background: #081224;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    table.compact-exchange-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    table.compact-exchange-table th.runner-col {
+      text-align: left;
+      padding: 8px 8px;
+      background: #101a2e;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      width: 44%;
+    }
+
+    table.compact-exchange-table th.win-col {
+      width: 28%;
+      text-align: center;
+      padding: 8px 4px;
+      background: var(--win-blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    table.compact-exchange-table th.place-col {
+      width: 28%;
+      text-align: center;
+      padding: 8px 4px;
+      background: var(--place-red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    table.compact-exchange-table td {
+      padding: 7px 5px;
+      border-bottom: 1px solid rgba(36, 52, 84, 0.65);
+      vertical-align: middle;
+    }
+
+    .horse-info { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .horse-no {
+      min-width: 24px; height: 24px; border-radius: 5px;
+      background: var(--bg-card-2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 11px; flex-shrink: 0;
+    }
+    .horse-name-wrap { min-width: 0; flex: 1; }
+    .horse-name {
+      font-weight: 700; font-size: 12px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .pointer-tag {
+      display: inline-block; margin-top: 2px;
+      font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+      background: rgba(251, 191, 36, 0.16); color: #fde047; border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .odds-cell-wrap { display: flex; flex-direction: column; gap: 4px; }
+
+    .odds-box {
+      width: 100%; min-height: 36px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12px; cursor: pointer; padding: 2px;
+    }
+
+    .odds-box.win-box {
+      background: var(--win-blue-bg); border: 1px solid var(--win-blue-border); color: #93c5fd;
+    }
+
+    .odds-box.place-box {
+      background: var(--place-red-bg); border: 1px solid var(--place-red-border); color: #fda4af;
+    }
+
+    .odds-box.locked-or-empty {
+      opacity: 0.72; cursor: not-allowed;
+      background: rgba(30, 41, 59, 0.65); border-color: #334155; color: #94a3b8;
+    }
+
+    .inline-pm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+
+    .inline-pm-btn {
+      border: none; border-radius: 5px; padding: 3px 0;
+      font-size: 12px; font-weight: 900; cursor: pointer; line-height: 1.1;
+    }
+
+    .inline-pm-minus { background: #ef4444; color: #fff; }
+    .inline-pm-plus { background: #10b981; color: #052e16; }
+
+    .betslip-card {
+      background: #0d1a30; border: 2px solid #38bdf8;
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+
+    .betslip-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+
+    .betslip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 8px; }
+    .quick-stakes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    @media (min-width: 640px) { .quick-stakes { grid-template-columns: repeat(8, 1fr); } }
+
+    .stake-btn {
+      background: var(--bg-card-2); border: 1px solid #3b82f6; color: #e0f2fe;
+      padding: 6px 3px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .betslip-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    .my-bets-list, .ledger-list, .req-list { display: grid; gap: 6px; }
+
+    .bet-item, .req-card {
+      background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 6px; font-size: 11px;
+    }
+
+    .tag-win { background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
+    .tag-lost { background: rgba(239, 68, 68, 0.2); color: #fca5a5; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
+    .tag-open { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
+    .tag-refund { background: rgba(245, 158, 11, 0.2); color: #fcd34d; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
+
+    .admin-panel {
+      background: var(--bg-card); border: 1px solid var(--accent-amber);
+      border-radius: 12px; padding: 12px; margin-top: 14px; margin-bottom: 40px;
+    }
+
+    .admin-section {
+      background: var(--bg-card-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-top: 10px;
+    }
+
+    .admin-section h4 { font-size: 12px; margin-bottom: 8px; color: #fbbf24; }
+
+    .card-builder-tabs { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+
+    .preview-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preview-chip {
+      background: #081224;
+      border: 1px solid #38bdf8;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+
+    .tv-config-row {
+      display: grid;
+      grid-template-columns: 64px 130px 1fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    @media (max-width: 640px) { .tv-config-row { grid-template-columns: 1fr; } }
+
+    .collapsible-trigger {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      background: #101b30; border: 1px solid #38bdf8; color: #e0f2fe;
+      padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    .admin-horse-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      align-items: center; padding: 7px 6px; border-bottom: 1px solid var(--border); font-size: 11px;
+    }
+
+    .adj-group {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px;
+      background: var(--bg-dark); padding: 3px 5px; border-radius: 6px; border: 1px solid var(--border);
+    }
+
+    .adj-btn { width: 24px; height: 24px; border-radius: 5px; border: none; font-weight: 800; cursor: pointer; font-size: 12px; }
+    .adj-plus { background: #10b981; color: #052e16; }
+    .adj-minus { background: #ef4444; color: #fff; }
+    .preset-mini { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 3px 5px; border-radius: 4px; font-size: 10px; font-weight: 700; cursor: pointer; }
+
+    .members-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11px; }
+    .members-table th, .members-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    .members-table th { color: #fbbf24; background: var(--bg-dark); }
+
+    .toast {
+      position: fixed; bottom: 72px; left: 14px; right: auto; z-index: 120;
+      background: #0f172a; border: 2px solid #38bdf8; color: #f8fafc;
+      padding: 10px 14px; border-radius: 9px; font-size: 12px; font-weight: 800;
+      max-width: calc(100vw - 28px);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">TURF LIVE</span>
+      <span class="brand-title">INDIA RACE LIVE BETTING</span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="tv-live-btn" onclick="toggleLiveTvBox()">
+        <span class="tv-pulse"></span>
+        <span>LIVE TV (1-3)</span>
+      </button>
+
+      <div id="userStatsBar" class="top-actions hidden">
+        <div class="stat-pill balance">Balance: <strong id="hdrBalance">0</strong></div>
+        <div class="stat-pill exposure">Exp: <strong id="hdrExposure">0</strong></div>
+        <div class="stat-pill">ID: <strong id="hdrUserId">-</strong></div>
+        <button type="button" class="btn btn-green" onclick="openWalletTab('deposit')">Deposit</button>
+        <button type="button" class="btn btn-red" onclick="openWalletTab('withdraw')">Withdraw</button>
+        <button type="button" class="btn btn-primary" onclick="toggleCustomerPassBox()">Password</button>
+        <button type="button" class="btn btn-amber" onclick="openAdminModal()">Admin <span id="hdrAdminAlertBadge" class="hidden" style="background:#dc2626; color:#fff; padding:1px 5px; border-radius:9px; font-size:10px;">0</span></button>
+        <button type="button" class="btn btn-ghost" onclick="logoutUser()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="liveTvContainer" class="container hidden">
+    <div class="tv-player-card">
+      <div class="tv-player-header">
+        <div>
+          <strong>INDIA RACE LIVE TV</strong>
+          <span id="tvStreamTitle" style="margin-left:6px; color:#fca5a5;">TV 1</span>
+        </div>
+        <div class="tv-channel-tabs">
+          <button type="button" id="tvTab1" class="tv-chan-btn active" onclick="switchTvChannel(1)">TV 1</button>
+          <button type="button" id="tvTab2" class="tv-chan-btn" onclick="switchTvChannel(2)">TV 2</button>
+          <button type="button" id="tvTab3" class="tv-chan-btn" onclick="switchTvChannel(3)">TV 3</button>
+          <a id="tvExternalOpenLink" href="#" target="_blank" class="btn btn-cyan" style="padding:4px 8px; font-size:10px; text-decoration:none;">Open Link</a>
+          <button type="button" class="btn btn-red" style="padding:4px 8px; font-size:10px;" onclick="toggleLiveTvBox()">Close</button>
+        </div>
+      </div>
+      <div id="tvViewport" class="tv-viewport"></div>
+    </div>
+  </div>
+
+  <div id="authScreen" class="auth-wrapper">
+    <h2 style="text-align:center; font-size:18px; margin-bottom:4px;">INDIA RACE LIVE BETTING</h2>
+    <p style="text-align:center; font-size:11px; color:var(--muted); margin-bottom:12px;">
+      Live Race Exchange • WhatsApp Desk: <strong>8930074966</strong>
+    </p>
+
+    <div class="auth-tabs">
+      <div id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+      <div id="tabSignup" class="auth-tab" onclick="switchAuthTab('signup')">Create ID</div>
+      <div id="tabReset" class="auth-tab" onclick="switchAuthTab('reset')">Set / Reset Pass</div>
+    </div>
+
+    <div id="formLogin">
+      <div class="form-group">
+        <label>User ID</label>
+        <input id="loginId" class="form-control" placeholder="Enter your User ID" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input id="loginPass" type="password" class="form-control" placeholder="Enter your Password" />
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:7px;" onclick="handleLogin()">Login</button>
+      <button type="button" class="btn btn-amber" style="width:100%;" onclick="openAdminModal()">Admin</button>
+    </div>
+
+    <div id="formSignup" class="hidden">
+      <div class="form-group">
+        <label>Create User ID</label>
+        <input id="signupId" class="form-control" placeholder="Choose unique User ID" />
+      </div>
+      <div class="form-group">
+        <label>Set Password</label>
+        <input id="signupPass" type="password" class="form-control" placeholder="Choose password" />
+      </div>
+      <div class="form-group">
+        <label>Mobile / WhatsApp No.</label>
+        <input id="signupPhone" class="form-control" placeholder="Mobile / WhatsApp number" />
+      </div>
+      <button type="button" class="btn btn-green" style="width:100%; margin-bottom:7px;" onclick="handleSignup()">Create ID</button>
+      <a href="https://wa.me/918930074966?text=Hello%20INDIA%20RACE%20LIVE%20BETTING%2C%20please%20add%20points%20to%20my%20ID." target="_blank" class="btn btn-ghost" style="display:block; text-align:center; text-decoration:none;">
+        WhatsApp 8930074966 For Support
+      </a>
+    </div>
+
+    <div id="formReset" class="hidden">
+      <div class="form-group">
+        <label>User ID</label>
+        <input id="resetId" class="form-control" placeholder="Enter existing User ID" />
+      </div>
+      <div class="form-group">
+        <label>Current Password (or Registered Mobile)</label>
+        <input id="resetPhone" class="form-control" placeholder="Current password or mobile" />
+      </div>
+      <div class="form-group">
+        <label>Set New Password</label>
+        <input id="resetNewPass" type="password" class="form-control" placeholder="Enter new password" />
+      </div>
+      <button type="button" class="btn btn-amber" style="width:100%;" onclick="handleResetPassword()">Save New Password</button>
+    </div>
+
+    <div id="authMsg" style="margin-top:8px; font-size:11px; text-align:center; color:#fbbf24;"></div>
+  </div>
+
+  <main id="mainApp" class="container hidden">
+    <div class="watch-bar">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div id="liveClockDisplay" class="digital-watch">00:00:00</div>
+        <div>
+          <div style="font-size:10px; color:#94a3b8; font-weight:700;">SELECTED LIVE RACE</div>
+          <div id="activeClockRaceInfo" style="font-size:12px; font-weight:800; color:#fbbf24;">No Race Card Loaded</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-green" style="padding:5px 9px; font-size:10px;" onclick="openWalletTab('deposit')">Deposit Points</button>
+        <button type="button" class="btn btn-red" style="padding:5px 9px; font-size:10px;" onclick="openWalletTab('withdraw')">Withdraw</button>
+        <button type="button" class="btn btn-amber" style="padding:5px 9px; font-size:10px;" onclick="openAdminModal()">Admin</button>
+      </div>
+    </div>
+
+    <section id="customerWalletDrawer" class="wallet-drawer hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+        <div style="display:flex; gap:6px;">
+          <button type="button" id="walletTabDepositBtn" class="btn btn-green" onclick="openWalletTab('deposit')">+ Deposit / Buy Points</button>
+          <button type="button" id="walletTabWithdrawBtn" class="btn btn-ghost" onclick="openWalletTab('withdraw')">- Withdraw Points</button>
+        </div>
+        <button type="button" class="btn btn-ghost" style="padding:4px 8px;" onclick="closeWalletDrawer()">Close</button>
+      </div>
+
+      <div id="walletDepositPanel">
+        <div class="form-group">
+          <label>1. Enter Points / Amount (e.g. 10000)</label>
+          <input id="buyPointsAmt" type="number" min="1" class="form-control" placeholder="Enter points amount e.g. 10000" />
+        </div>
+
+        <label style="font-size:11px; color:var(--muted);">2. Select Payment Method (UPI / QR Scanner / Bank A/C)</label>
+        <div class="pay-mode-tabs">
+          <div id="payModeUpi" class="pay-mode-btn active" onclick="switchDepositPayMode('upi')">UPI App / ID</div>
+          <div id="payModeQr" class="pay-mode-btn" onclick="switchDepositPayMode('qr')">QR Scanner</div>
+          <div id="payModeBank" class="pay-mode-btn" onclick="switchDepositPayMode('bank')">Bank A/C</div>
+        </div>
+
+        <div id="depositModeUpiBox">
+          <div class="detail-copy-row">
+            <div>
+              <div style="font-size:10px; color:var(--muted);">UPI ID</div>
+              <strong id="dispAdminUpiId" style="color:#fde047;">-</strong>
+            </div>
+            <button type="button" class="btn btn-cyan" onclick="copyTextValue(state.upiConfig?.upiId || '', 'UPI ID')">Copy UPI</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="launchCustomerUpiApp()">
+            Open UPI App & Pay Entered Amount
+          </button>
+        </div>
+
+        <div id="depositModeQrBox" class="hidden">
+          <div id="dispAdminQrArea" class="qr-preview-box">
+            <div style="font-size:12px; font-weight:900;">SCAN QR CODE TO PAY</div>
+            <img id="dispAdminQrImg" src="" alt="QR Scanner" class="hidden" />
+            <div id="dispNoQrText" style="font-size:11px; color:#475569; margin-top:4px;">Admin ne abhi QR image upload nahi ki hai — UPI ID copy karke pay karein.</div>
+          </div>
+        </div>
+
+        <div id="depositModeBankBox" class="hidden">
+          <div class="detail-copy-row">
+            <div>
+              <div style="font-size:10px; color:var(--muted);">Account Holder Name</div>
+              <strong id="dispBankHolder">-</strong>
+            </div>
+            <button type="button" class="btn btn-cyan" onclick="copyTextValue(state.bankConfig?.holder || '', 'Holder Name')">Copy</button>
+          </div>
+          <div class="detail-copy-row">
+            <div>
+              <div style="font-size:10px; color:var(--muted);">Bank Name</div>
+              <strong id="dispBankName">-</strong>
+            </div>
+            <button type="button" class="btn btn-cyan" onclick="copyTextValue(state.bankConfig?.bankName || '', 'Bank Name')">Copy</button>
+          </div>
+          <div class="detail-copy-row">
+            <div>
+              <div style="font-size:10px; color:var(--muted);">Account Number</div>
+              <strong id="dispBankAccNo" style="color:#fde047;">-</strong>
+            </div>
+            <button type="button" class="btn btn-cyan" onclick="copyTextValue(state.bankConfig?.accNo || '', 'Account No')">Copy A/C</button>
+          </div>
+          <div class="detail-copy-row">
+            <div>
+              <div style="font-size:10px; color:var(--muted);">IFSC Code</div>
+              <strong id="dispBankIfsc" style="color:#38bdf8;">-</strong>
+            </div>
+            <button type="button" class="btn btn-cyan" onclick="copyTextValue(state.bankConfig?.ifsc || '', 'IFSC')">Copy IFSC</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:8px;">
+          <label>3. Enter 12-Digit UTR / Transaction Ref No. After Payment</label>
+          <input id="buyPointsUtr" class="form-control" placeholder="Enter UTR number here" />
+        </div>
+        <button type="button" class="btn btn-green" style="width:100%;" onclick="submitDepositRequest()">Submit UTR For Points Approval</button>
+        <div id="myDepositReqList" class="req-list" style="margin-top:8px;"></div>
+      </div>
+
+      <div id="walletWithdrawPanel" class="hidden">
+        <div class="form-group">
+          <label>Withdraw Points Amount</label>
+          <input id="withdrawPointsAmt" type="number" min="1" class="form-control" placeholder="Enter points to withdraw" />
+        </div>
+        <div class="form-group">
+          <label>Your UPI ID or Bank Account Details (A/C No + IFSC + Name)</label>
+          <input id="withdrawAccountDetail" class="form-control" placeholder="e.g. yourname@upi or A/C + IFSC" />
+        </div>
+        <button type="button" class="btn btn-amber" style="width:100%;" onclick="submitWithdrawRequest()">Submit Withdrawal Request</button>
+        <div id="myWithdrawReqList" class="req-list" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <div id="customerPassBox" class="board-card hidden" style="padding:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:12px; color:#38bdf8;">Set / Change My Password</strong>
+        <button type="button" class="btn btn-ghost" style="padding:4px 8px;" onclick="toggleCustomerPassBox()">Close</button>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+        <input id="custOldPass" type="password" class="form-control" placeholder="Current Password" />
+        <input id="custNewPass" type="password" class="form-control" placeholder="New Password" />
+        <button type="button" class="btn btn-green" onclick="handleCustomerOwnPasswordChange()">Update Password</button>
+      </div>
+    </div>
+
+    <div class="venue-time-card">
+      <div class="country-strip">
+        <div id="ctTabAU" class="country-tab" onclick="selectCountryTab('AU')">AU</div>
+        <div id="ctTabIN" class="country-tab active" onclick="selectCountryTab('IN')">IN</div>
+        <div id="ctTabFR" class="country-tab" onclick="selectCountryTab('FR')">FR</div>
+        <div id="ctTabGB" class="country-tab" onclick="selectCountryTab('GB')">GB</div>
+      </div>
+
+      <div class="venue-strip">
+        <div>
+          <div style="font-size:10px; color:#cbd5e1; font-weight:700;">TODAY'S RACING CENTER</div>
+          <div id="displayCenterName" class="venue-title">HYDERABAD</div>
+        </div>
+        <span id="raceCountBadge" class="badge-status st-LIVE">0 RACES LIVE</span>
+      </div>
+
+      <div id="raceNumberStrip" class="race-num-strip"></div>
+      <div id="raceTimeBoxesGrid" class="time-boxes-grid"></div>
+    </div>
+
+    <div id="betSlipBox" class="betslip-card hidden">
+      <div class="betslip-top">
+        <div>
+          <strong id="slipHorseTitle" style="font-size:13px;">Horse Name</strong>
+          <span id="slipMarketBadge" class="badge-status st-LIVE" style="margin-left:6px;">WIN</span>
+        </div>
+        <div style="font-size:12px;">
+          Profit: <strong id="slipProfit" style="color:#34d399;">0</strong> pts
+        </div>
+      </div>
+
+      <div class="betslip-grid">
+        <div>
+          <label style="font-size:10px; color:var(--muted);">Points Amount</label>
+          <input id="slipAmount" type="number" min="1" class="form-control" placeholder="Enter points" oninput="updateSlipProfit()" />
+        </div>
+        <div>
+          <label style="font-size:10px; color:var(--muted);">Locked Odds</label>
+          <input id="slipOdds" type="text" class="form-control" readonly />
+        </div>
+      </div>
+
+      <div class="quick-stakes">
+        <button type="button" class="stake-btn" onclick="addQuickStake(500)">+500</button>
+        <button type="button" class="stake-btn" onclick="addQuickStake(1000)">+1k</button>
+        <button type="button" class="stake-btn" onclick="addQuickStake(2000)">+2k</button>
+        <button type="button" class="stake-btn" onclick="addQuickStake(5000)">+5k</button>
+        <button type="button" class="stake-btn" onclick="addQuickStake(10000)">+10k</button>
+        <button type="button" class="stake-btn" onclick="addQuickStake(20000)">+20k</button>
+        <button type="button" class="stake-btn" onclick="addQuickStake(50000)">+50k</button>
+        <button type="button" class="stake-btn" onclick="addQuickStake(75000)">+75k</button>
+      </div>
+
+      <div class="betslip-actions">
+        <button type="button" class="btn btn-ghost" onclick="clearDraftSlip()">Clear</button>
+        <button type="button" class="btn btn-ghost" onclick="closeBetSlip()">Close</button>
+        <button type="button" class="btn btn-green" onclick="confirmPlaceBet()">Confirm Bet</button>
+      </div>
+    </div>
+
+    <div id="activeRaceCardSection" class="board-card">
+      <div class="board-header-meta">
+        <div>
+          <strong id="activeRaceTitle" style="font-size:13px;">RACE CARD</strong>
+          <span id="activeRaceTimeTag" style="font-size:12px; color:#fbbf24; font-weight:800; margin-left:6px;"></span>
+          <span id="activeRaceStatusBadge" class="badge-status st-LIVE" style="margin-left:6px;">LIVE</span>
+        </div>
+        <div id="raceRuleHint" style="font-size:11px; color:var(--muted);">
+          Tap WIN or PLACE box to bet
+        </div>
+      </div>
+
+      <div id="inlineAdminStepBar" class="inline-step-bar hidden">
+        <strong style="color:#fbbf24;">Admin Odds Step:</strong>
+        <button type="button" id="inlineStep10p" class="btn btn-primary" style="padding:3px 8px; font-size:10px;" onclick="setOddsStepMode('10p')">10p</button>
+        <button type="button" id="inlineStep1rs" class="btn btn-ghost" style="padding:3px 8px; font-size:10px;" onclick="setOddsStepMode('1rs')">₹1</button>
+        <button type="button" id="inlineStep2rs" class="btn btn-ghost" style="padding:3px 8px; font-size:10px;" onclick="setOddsStepMode('2rs')">₹2</button>
+        <button type="button" id="inlineStep3rs" class="btn btn-ghost" style="padding:3px 8px; font-size:10px;" onclick="setOddsStepMode('3rs')">₹3</button>
+        <button type="button" class="btn btn-amber" style="padding:3px 8px; font-size:10px;" onclick="resetAllRaceOddsToOne()">All 1/1 (₹1)</button>
+      </div>
+
+      <table class="compact-exchange-table">
+        <thead>
+          <tr>
+            <th class="runner-col">RUNNER (HORSE)</th>
+            <th class="win-col">WIN</th>
+            <th class="place-col">PLACE</th>
+          </tr>
+        </thead>
+        <tbody id="boardTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="board-card" style="padding:10px;">
+      <h3 style="font-size:12px; margin-bottom:8px;">My Bets</h3>
+      <div id="myBetsContainer" class="my-bets-list"></div>
+    </div>
+
+    <div class="board-card" style="padding:10px;">
+      <h3 style="font-size:12px; margin-bottom:8px;">Points Statement / Ledger</h3>
+      <div id="myLedgerContainer" class="ledger-list"></div>
+    </div>
+  </main>
+
+  <section id="adminPanel" class="container admin-panel hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+      <h3 style="color:#fbbf24; font-size:14px;">ADMIN CONTROL CENTER (Auto-Saved Across Refresh)</h3>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-cyan" onclick="playAlertSound(true)">Test Sound</button>
+        <button type="button" class="btn btn-red" onclick="clearAllJunkDataOneClick()">Reset / Clear All Data</button>
+        <button type="button" class="btn btn-ghost" onclick="closeAdminPanel()">Hide Admin</button>
+      </div>
+    </div>
+
+    <div class="admin-section" style="border-color:#34d399;">
+      <h4>0. Pending Deposit (UTR) & Withdrawal Requests (Sound Notification Active)</h4>
+      <div id="adminPendingRequestsBox" class="req-list"></div>
+    </div>
+
+    <div class="admin-section" style="border-color:#38bdf8;">
+      <h4>1. Easy Race Card Builder (Sabhi Horses Default 1/1 — Refresh Par Safe)</h4>
+
+      <div class="card-builder-tabs">
+        <button type="button" id="builderTabSlotBtn" class="btn btn-primary" onclick="switchBuilderMode('slot')">1. Easy Race Slot Editor (R1–R10)</button>
+        <button type="button" id="builderTabBulkBtn" class="btn btn-ghost" onclick="switchBuilderMode('bulk')">2. Bulk Paste + Preview</button>
+      </div>
+
+      <div id="builderSlotModeBox">
+        <div style="display:grid; grid-template-columns: 110px 1fr; gap:8px; margin-bottom:8px;">
+          <div>
+            <label style="font-size:10px; color:var(--muted);">Select Race #</label>
+            <select id="slotRaceNoSelect" class="form-control" onchange="loadSlotEditorForRace()">
+              <option value="1">Race 1</option>
+              <option value="2">Race 2</option>
+              <option value="3">Race 3</option>
+              <option value="4">Race 4</option>
+              <option value="5">Race 5</option>
+              <option value="6">Race 6</option>
+              <option value="7">Race 7</option>
+              <option value="8">Race 8</option>
+              <option value="9">Race 9</option>
+              <option value="10">Race 10</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:10px; color:var(--muted);">Race Time (e.g. 12:55, 13:25, 13:55)</label>
+            <input id="slotRaceTimeInput" class="form-control" placeholder="e.g. 12:55" oninput="saveSlotDraftToLocal()" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Horses List (Har line mein ek horse: 1. HORSE NAME)</label>
+          <textarea id="slotHorsesTextarea" rows="7" class="form-control" placeholder="1. LOVE IN PARIS
+2. SPECIAL STAR
+3. FRENCH LIEUTENANT
+4. STAR GAZER
+5. ROYAL KING" oninput="saveSlotDraftToLocal()"></textarea>
+        </div>
+
+        <div class="left-shift-row">
+          <button type="button" class="btn btn-green" onclick="saveSingleRaceSlotAndLive()">Save This Race & Go LIVE (1/1)</button>
+          <button type="button" class="btn btn-red" onclick="deleteSingleRaceSlot()">Delete This Race</button>
+        </div>
+      </div>
+
+      <div id="builderBulkModeBox" class="hidden">
+        <textarea id="aiTextCatcherInput" rows="8" class="form-control" placeholder="Paste full race card here, e.g.:
+Center: HYDERABAD
+Race 1 - 12:55
+1. LOVE IN PARIS
+2. SPECIAL STAR
+
+Race 2 - 13:25
+1. SAPPORO
+2. WHITE PEARL" oninput="saveBulkDraftToLocal()"></textarea>
+
+        <div class="left-shift-row" style="margin-top:8px;">
+          <button type="button" class="btn btn-cyan" onclick="previewBulkRaceCard()">Preview Before LIVE</button>
+          <button type="button" class="btn btn-green" onclick="catchTextReplaceAll()">Update All Races & Go LIVE (1/1)</button>
+          <button type="button" class="btn btn-primary" onclick="catchTextMergeRaces()">Add / Merge Races & Go LIVE (1/1)</button>
+        </div>
+
+        <div id="bulkPreviewBox" class="hidden" style="margin-top:10px; background:#071124; border:1px solid #38bdf8; border-radius:8px; padding:8px;">
+          <div style="font-size:11px; font-weight:800; color:#38bdf8; margin-bottom:4px;">PREVIEW (Check Time & Horses Before Confirming):</div>
+          <div id="bulkPreviewGrid" class="preview-chip-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-section" style="border-color:#38bdf8;">
+      <h4>2. Admin UPI ID, QR Scanner & Bank Account Details (Kabhi Bhi Badlo)</h4>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px; margin-bottom:8px;">
+        <div>
+          <label style="font-size:10px; color:var(--muted);">UPI ID</label>
+          <input id="adminUpiIdInput" class="form-control" placeholder="e.g. name@okaxis" />
+        </div>
+        <div>
+          <label style="font-size:10px; color:var(--muted);">Payee Display Name (UPI App ke liye)</label>
+          <input id="adminPayeeNameInput" class="form-control" placeholder="e.g. INDIA RACE LIVE" />
+        </div>
+        <div>
+          <label style="font-size:10px; color:var(--muted);">Upload / Change QR Scanner Image</label>
+          <input id="adminQrFileInput" type="file" accept="image/*" class="form-control" onchange="handleAdminQrUpload(event)" />
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:8px;">
+        <div>
+          <label style="font-size:10px; color:var(--muted);">Bank Account Holder Name</label>
+          <input id="adminBankHolderInput" class="form-control" placeholder="Account Holder Name" />
+        </div>
+        <div>
+          <label style="font-size:10px; color:var(--muted);">Bank Name</label>
+          <input id="adminBankNameInput" class="form-control" placeholder="e.g. SBI / HDFC" />
+        </div>
+        <div>
+          <label style="font-size:10px; color:var(--muted);">Bank Account Number</label>
+          <input id="adminBankAccNoInput" class="form-control" placeholder="Account Number" />
+        </div>
+        <div>
+          <label style="font-size:10px; color:var(--muted);">IFSC Code</label>
+          <input id="adminBankIfscInput" class="form-control" placeholder="IFSC Code" />
+        </div>
+      </div>
+
+      <div class="left-shift-row">
+        <button type="button" class="btn btn-green" onclick="saveAdminPaymentDetails()">Save / Update UPI, Scanner & Bank A/C</button>
+        <button type="button" class="btn btn-red" onclick="clearAdminQrOnly()">Remove QR Image</button>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h4>3. Country Tab (AU/IN/FR/GB), Center Name & Live TV 1, TV 2, TV 3</h4>
+      <div style="display:grid; grid-template-columns: 110px 1fr auto; gap:8px; margin-bottom:10px;">
+        <select id="adminCountrySelect" class="form-control">
+          <option value="IN">IN (India)</option>
+          <option value="AU">AU</option>
+          <option value="FR">FR</option>
+          <option value="GB">GB</option>
+        </select>
+        <input id="adminCenterInput" class="form-control" placeholder="Center Name (e.g. HYDERABAD)" />
+        <button type="button" class="btn btn-primary" onclick="saveCenterNameOnly()">Save Center</button>
+      </div>
+
+      <div class="tv-config-row">
+        <strong style="color:#38bdf8; font-size:12px;">TV 1</strong>
+        <input id="tv1NameInput" class="form-control" placeholder="TV 1 Name" />
+        <input id="tv1UrlInput" class="form-control" placeholder="TV 1 Live URL" />
+        <button type="button" class="btn btn-green" onclick="saveSingleTvChannel(1)">Save TV 1</button>
+      </div>
+
+      <div class="tv-config-row">
+        <strong style="color:#38bdf8; font-size:12px;">TV 2</strong>
+        <input id="tv2NameInput" class="form-control" placeholder="TV 2 Name" />
+        <input id="tv2UrlInput" class="form-control" placeholder="TV 2 Live URL" />
+        <button type="button" class="btn btn-green" onclick="saveSingleTvChannel(2)">Save TV 2</button>
+      </div>
+
+      <div class="tv-config-row">
+        <strong style="color:#38bdf8; font-size:12px;">TV 3</strong>
+        <input id="tv3NameInput" class="form-control" placeholder="TV 3 Name" />
+        <input id="tv3UrlInput" class="form-control" placeholder="TV 3 Live URL" />
+        <button type="button" class="btn btn-green" onclick="saveSingleTvChannel(3)">Save TV 3</button>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h4>4. Race Schedule Switch, Time & Horse Editor</h4>
+      <div id="adminRaceSelectorRow" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;"></div>
+      <div style="display:grid; grid-template-columns: 1fr auto; gap:6px; margin-bottom:8px;">
+        <input id="adminRaceTimeInput" class="form-control" placeholder="Race Time (e.g. 12:55)" oninput="adminUpdateSelectedRaceTime()" />
+        <button type="button" class="btn btn-primary" onclick="adminUpdateSelectedRaceTime()">Save Time</button>
+      </div>
+      <div style="display:grid; grid-template-columns: 76px 1fr auto; gap:6px; margin-bottom:8px;">
+        <input id="newHorseNoInput" class="form-control" placeholder="No." />
+        <input id="newHorseNameInput" class="form-control" placeholder="Horse Name" />
+        <button type="button" class="btn btn-green" onclick="adminAddHorseToCurrentRace()">+ Horse (1/1)</button>
+      </div>
+      <div class="left-shift-row" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-ghost" onclick="setRaceStatus('PRE')">PRE</button>
+        <button type="button" class="btn btn-green" onclick="setRaceStatus('LIVE')">LIVE</button>
+        <button type="button" class="btn btn-red" onclick="setRaceStatus('GO')">GO</button>
+        <button type="button" class="btn btn-amber" onclick="resetAllRaceOddsToOne()">Reset 1/1</button>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h4>5. Manual Odds Adjustment (WIN & PLACE)</h4>
+      <div class="left-shift-row" style="margin-bottom:8px;">
+        <span style="font-size:11px; color:var(--muted);">Step:</span>
+        <button type="button" id="step10pBtn" class="btn btn-primary" onclick="setOddsStepMode('10p')">10p</button>
+        <button type="button" id="step1rsBtn" class="btn btn-ghost" onclick="setOddsStepMode('1rs')">₹1</button>
+        <button type="button" id="step2rsBtn" class="btn btn-ghost" onclick="setOddsStepMode('2rs')">₹2</button>
+        <button type="button" id="step3rsBtn" class="btn btn-ghost" onclick="setOddsStepMode('3rs')">₹3</button>
+      </div>
+      <div id="adminHorsesEditor"></div>
+    </div>
+
+    <div class="admin-section">
+      <h4>6. Result Settlement (Points +/- & Settled Card Auto-Remove) & Scratch Refund</h4>
+      <div class="left-shift-row">
+        <input id="resultOrderInput" class="form-control" style="max-width:160px;" placeholder="Finish e.g. 1-2-3" />
+        <button type="button" class="btn btn-green" onclick="publishRaceResult()">Settle & Remove Card</button>
+        <input id="scratchHorseNoInput" class="form-control" style="max-width:130px;" placeholder="Scratch Horse #" />
+        <button type="button" class="btn btn-amber" onclick="refundScratchHorse()">Refund Scratch</button>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h4>7. Customer IDs & Manual Points Control</h4>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:6px; margin-bottom:10px;">
+        <input id="adminNewUserId" class="form-control" placeholder="New User ID" />
+        <input id="adminNewUserPass" type="text" class="form-control" placeholder="Password" />
+        <input id="adminNewUserPhone" class="form-control" placeholder="Mobile (opt)" />
+        <button type="button" class="btn btn-green" onclick="adminCreateUserId()">Create ID (0 Pts)</button>
+      </div>
+
+      <div class="left-shift-row" style="margin-bottom:10px;">
+        <input id="targetUserIdInput" class="form-control" style="max-width:150px;" placeholder="Target User ID" />
+        <input id="targetUserPointsInput" type="number" class="form-control" style="max-width:130px;" placeholder="Points" />
+        <input id="targetPointsNoteInput" class="form-control" style="max-width:160px;" placeholder="Note" />
+        <button type="button" class="btn btn-green" onclick="adminAdjustUserPoints('add')">+ Add</button>
+        <button type="button" class="btn btn-red" onclick="adminAdjustUserPoints('sub')">- Deduct</button>
+        <button type="button" class="btn btn-primary" onclick="adminAdjustUserPoints('set')">Set</button>
+      </div>
+
+      <button type="button" class="collapsible-trigger" onclick="toggleIdsHiddenLayer()">
+        <span id="idsLayerTriggerLabel">▶ SHOW ALL ACTIVE IDs (A–Z)</span>
+        <span id="totalIdsCountBadge" class="badge-status st-LIVE">0 IDs</span>
+      </button>
+
+      <div id="idsHiddenLayerContent" class="hidden" style="margin-top:8px;">
+        <input id="adminIdSearchInput" class="form-control" placeholder="Search ID or Mobile..." oninput="renderAdminUsersTable()" />
+        <div id="adminUsersList" style="margin-top:8px; overflow-x:auto; max-height:340px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toastBox" class="toast hidden"></div>
+
+  <script>
+    const DB_URL = "https://win-tips-3ce33-default-rtdb.firebaseio.com";
+    const DB_ROOT = "/india_race_live_betting";
+    const ADMIN_PIN = "002050";
+    const SESSION_KEY = "irlb_master_v9_session_id";
+    const ADMIN_SESSION_KEY = "irlb_master_v9_admin_open";
+    const LOCAL_STATE_KEY = "irlb_master_v9";
+    const LOCAL_DRAFTS_KEY = "irlb_master_v9_admin_drafts";
+
+    function getCleanFreshState() {
+      return {
+        updatedAt: 0,
+        manualResetAt: 0,
+        countryCode: "IN",
+        centerName: "HYDERABAD",
+        upiConfig: {
+          upiId: "8930074966@upi",
+          payeeName: "INDIA RACE LIVE",
+          qrDataUrl: ""
+        },
+        bankConfig: {
+          holder: "",
+          bankName: "",
+          accNo: "",
+          ifsc: ""
+        },
+        tvChannels: {
+          1: { name: "TV 1", url: "" },
+          2: { name: "TV 2", url: "" },
+          3: { name: "TV 3", url: "" }
+        },
+        users: {
+          demo1: { id: "demo1", password: "123", phone: "8930074966", balance: 0, active: true }
+        },
+        races: {},
+        settledRaceNos: [],
+        bets: [],
+        ledger: [],
+        paymentRequests: []
+      };
+    }
+
+    let state = getCleanFreshState();
+    try {
+      const savedLocal = localStorage.getItem(LOCAL_STATE_KEY);
+      if (savedLocal) {
+        const p = JSON.parse(savedLocal);
+        if (p) {
+          state.updatedAt = Number(p.updatedAt || 0);
+          state.manualResetAt = Number(p.manualResetAt || 0);
+          if (p.countryCode) state.countryCode = p.countryCode;
+          if (p.centerName) state.centerName = p.centerName;
+          if (p.upiConfig) state.upiConfig = Object.assign({ upiId: "8930074966@upi", payeeName: "INDIA RACE LIVE", qrDataUrl: "" }, p.upiConfig);
+          if (p.bankConfig) state.bankConfig = Object.assign({ holder: "", bankName: "", accNo: "", ifsc: "" }, p.bankConfig);
+          if (p.tvChannels) {
+            state.tvChannels = {
+              1: Object.assign({ name: "TV 1", url: "" }, p.tvChannels[1] || {}),
+              2: Object.assign({ name: "TV 2", url: "" }, p.tvChannels[2] || {}),
+              3: Object.assign({ name: "TV 3", url: "" }, p.tvChannels[3] || {})
+            };
+          }
+          if (p.users) state.users = p.users;
+          if (p.races && typeof p.races === "object") state.races = p.races;
+          if (Array.isArray(p.settledRaceNos)) state.settledRaceNos = p.settledRaceNos.map(Number);
+          if (Array.isArray(p.bets)) state.bets = p.bets;
+          if (Array.isArray(p.ledger)) state.ledger = p.ledger;
+          if (Array.isArray(p.paymentRequests)) state.paymentRequests = p.paymentRequests;
+        }
+      }
+    } catch (e) {}
+
+    let currentUser = null;
+    let activeRaceNo = Number(Object.keys(state.races).sort((a, b) => Number(a) - Number(b))[0] || 1);
+    let adminUnlocked = false;
+    let idsLayerExpanded = false;
+    let oddsStepMode = "10p";
+    let draftBet = null;
+    let tvOpen = false;
+    let activeTvChannel = 1;
+    let loadedTvKey = "";
+    let hlsInstance = null;
+    let knownPendingRequestIds = new Set(
+      (state.paymentRequests || []).filter(r => r.status === "PENDING").map(r => r.id)
+    );
+
+    function isAdminViewActive() {
+      return Boolean(adminUnlocked);
+    }
+
+    function persistLocalOnly() {
+      try {
+        localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function saveBulkDraftToLocal() {
+      try {
+        const d = JSON.parse(localStorage.getItem(LOCAL_DRAFTS_KEY) || "{}");
+        d.bulkText = document.getElementById("aiTextCatcherInput").value;
+        localStorage.setItem(LOCAL_DRAFTS_KEY, JSON.stringify(d));
+      } catch (e) {}
+    }
+
+    function saveSlotDraftToLocal() {
+      try {
+        const d = JSON.parse(localStorage.getItem(LOCAL_DRAFTS_KEY) || "{}");
+        const rNo = document.getElementById("slotRaceNoSelect").value;
+        if (!d.slots) d.slots = {};
+        d.slots[rNo] = {
+          time: document.getElementById("slotRaceTimeInput").value,
+          horsesText: document.getElementById("slotHorsesTextarea").value
+        };
+        localStorage.setItem(LOCAL_DRAFTS_KEY, JSON.stringify(d));
+      } catch (e) {}
+    }
+
+    function restoreAdminDraftsFromLocal() {
+      try {
+        const d = JSON.parse(localStorage.getItem(LOCAL_DRAFTS_KEY) || "{}");
+        if (d.bulkText && document.getElementById("aiTextCatcherInput")) {
+          document.getElementById("aiTextCatcherInput").value = d.bulkText;
+        }
+        loadSlotEditorForRace();
+      } catch (e) {}
+    }
+
+    function restoreSavedSession() {
+      try {
+        const savedId = localStorage.getItem(SESSION_KEY);
+        if (savedId && state.users && state.users[savedId] && state.users[savedId].active !== false) {
+          currentUser = state.users[savedId];
+          document.getElementById("authScreen").classList.add("hidden");
+          document.getElementById("mainApp").classList.remove("hidden");
+          document.getElementById("userStatsBar").classList.remove("hidden");
+        }
+        if (localStorage.getItem(ADMIN_SESSION_KEY) === "1") {
+          adminUnlocked = true;
+          document.getElementById("adminPanel").classList.remove("hidden");
+          document.getElementById("mainApp").classList.remove("hidden");
+          populateAdminInputsFromState();
+          restoreAdminDraftsFromLocal();
+        }
+      } catch (e) {}
+    }
+
+    function playAlertSound(isManualTest = false) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = isManualTest ? [660, 880] : [784, 1046, 1318];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.22, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.29);
+        });
+      } catch (e) {}
+    }
+
+    function triggerBrowserNotification(title, body) {
+      playAlertSound(false);
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification(title, { body }); } catch (e) {}
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBox");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function copyTextValue(val, label) {
+      if (!val || val === "-") {
+        showToast(`${label} abhi set nahi hai.`);
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(`${label} copied: ${val}`));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`${label} copied: ${val}`);
+      }
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const clkEl = document.getElementById("liveClockDisplay");
+      if (clkEl) clkEl.textContent = now.toLocaleTimeString("en-IN", { hour12: false });
+
+      const r = state.races[activeRaceNo];
+      const infoEl = document.getElementById("activeClockRaceInfo");
+      if (infoEl && r) {
+        infoEl.textContent = `Race ${r.raceNo}${r.raceTime ? " • " + r.raceTime : ""} [${r.status}]`;
+      } else if (infoEl) {
+        infoEl.textContent = "No Race Card Loaded";
+      }
+    }
+    setInterval(updateLiveClock, 1000);
+
+    function addLedgerEntry(userId, title, delta, newBal) {
+      if (!Array.isArray(state.ledger)) state.ledger = [];
+      state.ledger.push({
+        id: "LED_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+        userId,
+        title,
+        delta: Number(delta || 0),
+        balanceAfter: Number(newBal || 0),
+        time: new Date().toLocaleTimeString()
+      });
+      if (state.ledger.length > 500) state.ledger = state.ledger.slice(-500);
+    }
+
+    function checkNewRequestsAlert() {
+      const pending = (state.paymentRequests || []).filter(r => r.status === "PENDING");
+      let hasBrandNew = false;
+      pending.forEach(req => {
+        if (!knownPendingRequestIds.has(req.id)) {
+          knownPendingRequestIds.add(req.id);
+          hasBrandNew = true;
+          const label = req.type === "DEPOSIT"
+            ? `Deposit UTR: ${req.userId} • ${Number(req.amount).toLocaleString()} pts (UTR: ${req.utr})`
+            : `Withdraw Req: ${req.userId} • ${Number(req.amount).toLocaleString()} pts (${req.account})`;
+          showToast("🔔 " + label);
+        }
+      });
+      if (hasBrandNew) {
+        triggerBrowserNotification("INDIA RACE LIVE BETTING", "Naya UTR / Payment Request Aaya Hai!");
+      }
+    }
+
+    async function syncToFirebase() {
+      state.updatedAt = Date.now();
+      persistLocalOnly();
+      try {
+        await fetch(`${DB_URL}${DB_ROOT}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+      } catch (e) {}
+    }
+
+    async function pollFromFirebase() {
+      try {
+        const res = await fetch(`${DB_URL}${DB_ROOT}.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+
+        const localRaceCount = Object.keys(state.races || {}).length;
+        const remoteRaces = (data.races && typeof data.races === "object") ? data.races : {};
+        const remoteRaceCount = Object.keys(remoteRaces).length;
+        const remoteTs = Number(data.updatedAt || 0);
+        const localTs = Number(state.updatedAt || 0);
+        const remoteResetTs = Number(data.manualResetAt || 0);
+        const localResetTs = Number(state.manualResetAt || 0);
+
+        if (isAdminViewActive() && localRaceCount > 0 && remoteRaceCount === 0 && remoteResetTs <= localResetTs) {
+          await syncToFirebase();
+          return;
+        }
+
+        const shouldAcceptRemote =
+          remoteTs > localTs ||
+          (remoteTs === localTs && remoteRaceCount > localRaceCount) ||
+          remoteResetTs > localResetTs;
+
+        if (shouldAcceptRemote) {
+          state.updatedAt = Math.max(remoteTs, localTs);
+          state.manualResetAt = Math.max(localResetTs, remoteResetTs);
+          if (data.countryCode) state.countryCode = data.countryCode;
+          if (data.centerName) state.centerName = data.centerName;
+          if (data.upiConfig) state.upiConfig = Object.assign({ upiId: "8930074966@upi", payeeName: "INDIA RACE LIVE", qrDataUrl: "" }, data.upiConfig);
+          if (data.bankConfig) state.bankConfig = Object.assign({ holder: "", bankName: "", accNo: "", ifsc: "" }, data.bankConfig);
+          if (data.tvChannels) {
+            state.tvChannels = {
+              1: Object.assign({ name: "TV 1", url: "" }, data.tvChannels[1] || {}),
+              2: Object.assign({ name: "TV 2", url: "" }, data.tvChannels[2] || {}),
+              3: Object.assign({ name: "TV 3", url: "" }, data.tvChannels[3] || {})
+            };
+          }
+          if (data.users) state.users = Object.assign({}, state.users, data.users);
+
+          if (remoteRaceCount > 0 || remoteResetTs > localResetTs) {
+            state.races = remoteRaces;
+          }
+          if (Array.isArray(data.settledRaceNos)) state.settledRaceNos = data.settledRaceNos.map(Number);
+          if (Array.isArray(data.bets)) state.bets = data.bets;
+          if (Array.isArray(data.ledger)) state.ledger = data.ledger;
+          if (Array.isArray(data.paymentRequests)) state.paymentRequests = data.paymentRequests;
+
+          persistLocalOnly();
+
+          if (!currentUser) {
+            restoreSavedSession();
+          } else if (state.users[currentUser.id]) {
+            currentUser = state.users[currentUser.id];
+          }
+
+          checkNewRequestsAlert();
+          renderAll();
+          if (tvOpen) refreshTvPlayer();
+        }
+      } catch (e) {}
+    }
+
+    function clearAllJunkDataOneClick() {
+      if (!confirm("Kya aap sach mein saara purana race card aur data hatana chahte hain?")) return;
+      const keepUsers = state.users || {
+        demo1: { id: "demo1", password: "123", phone: "8930074966", balance: 0, active: true }
+      };
+      const keepTv = state.tvChannels || {
+        1: { name: "TV 1", url: "" },
+        2: { name: "TV 2", url: "" },
+        3: { name: "TV 3", url: "" }
+      };
+      const keepUpi = state.upiConfig || { upiId: "8930074966@upi", payeeName: "INDIA RACE LIVE", qrDataUrl: "" };
+      const keepBank = state.bankConfig || { holder: "", bankName: "", accNo: "", ifsc: "" };
+      const center = state.centerName || "HYDERABAD";
+      const cCode = state.countryCode || "IN";
+
+      state = getCleanFreshState();
+      state.manualResetAt = Date.now();
+      state.countryCode = cCode;
+      state.centerName = center;
+      state.upiConfig = keepUpi;
+      state.bankConfig = keepBank;
+      state.tvChannels = keepTv;
+      state.users = keepUsers;
+      state.races = {};
+      state.settledRaceNos = [];
+      state.bets = [];
+      state.ledger = [];
+      state.paymentRequests = [];
+      knownPendingRequestIds = new Set();
+      activeRaceNo = 1;
+      closeBetSlip();
+      try { localStorage.removeItem(LOCAL_DRAFTS_KEY); } catch (e) {}
+      document.getElementById("aiTextCatcherInput").value = "";
+      document.getElementById("slotRaceTimeInput").value = "";
+      document.getElementById("slotHorsesTextarea").value = "";
+      document.getElementById("bulkPreviewBox").classList.add("hidden");
+      syncToFirebase();
+      renderAll();
+      showToast("Admin ne sab data clear/reset kar diya!");
+    }
+
+    function switchBuilderMode(mode) {
+      const isSlot = mode === "slot";
+      document.getElementById("builderSlotModeBox").classList.toggle("hidden", !isSlot);
+      document.getElementById("builderBulkModeBox").classList.toggle("hidden", isSlot);
+      document.getElementById("builderTabSlotBtn").className = "btn " + (isSlot ? "btn-primary" : "btn-ghost");
+      document.getElementById("builderTabBulkBtn").className = "btn " + (!isSlot ? "btn-primary" : "btn-ghost");
+    }
+
+    function loadSlotEditorForRace() {
+      const rNo = Number(document.getElementById("slotRaceNoSelect").value || 1);
+      const existing = state.races[rNo];
+      if (existing) {
+        document.getElementById("slotRaceTimeInput").value = existing.raceTime || "";
+        document.getElementById("slotHorsesTextarea").value = (existing.horses || [])
+          .map(h => `${h.no}. ${h.name}`)
+          .join("\n");
+      } else {
+        try {
+          const d = JSON.parse(localStorage.getItem(LOCAL_DRAFTS_KEY) || "{}");
+          const s = d.slots && d.slots[rNo];
+          document.getElementById("slotRaceTimeInput").value = s ? (s.time || "") : "";
+          document.getElementById("slotHorsesTextarea").value = s ? (s.horsesText || "") : "";
+        } catch (e) {
+          document.getElementById("slotRaceTimeInput").value = "";
+          document.getElementById("slotHorsesTextarea").value = "";
+        }
+      }
+    }
+
+    function parseHorsesLinesOnly(rawLinesText) {
+      const lines = String(rawLinesText || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const list = [];
+      lines.forEach(line => {
+        let hNo = "";
+        let hBody = line;
+        const numLead = line.match(/^(\d{1,2})\s*[\.\-\)\:]\s*(.+)$/);
+        if (numLead) {
+          hNo = numLead[1].trim();
+          hBody = numLead[2].trim();
+        } else {
+          const numSpace = line.match(/^(\d{1,2})\s+([A-Za-z].+)$/);
+          if (numSpace) {
+            hNo = numSpace[1].trim();
+            hBody = numSpace[2].trim();
+          }
+        }
+        const cleanName = hBody.replace(/[,|]+/g, " ").replace(/\s+/g, " ").trim();
+        if (!cleanName) return;
+        if (!hNo) hNo = String(list.length + 1);
+        list.push({ no: hNo, name: cleanName, winOdds: "1/1", placeOdds: "1/1" });
+      });
+      return list;
+    }
+
+    function saveSingleRaceSlotAndLive() {
+      const rNo = Number(document.getElementById("slotRaceNoSelect").value || 1);
+      const rTime = document.getElementById("slotRaceTimeInput").value.trim().toUpperCase();
+      const rawHorses = document.getElementById("slotHorsesTextarea").value;
+      const horses = parseHorsesLinesOnly(rawHorses);
+      if (!horses.length) {
+        showToast("Kam se kam 1 horse ka naam likho.");
+        return;
+      }
+      if (!Array.isArray(state.settledRaceNos)) state.settledRaceNos = [];
+      state.settledRaceNos = state.settledRaceNos.filter(n => Number(n) !== rNo);
+
+      state.races[rNo] = {
+        raceNo: rNo,
+        title: `Race ${rNo}`,
+        raceTime: rTime,
+        status: "LIVE",
+        resultRaw: "",
+        winHorse: null,
+        placeHorses: [],
+        horses
+      };
+      activeRaceNo = rNo;
+      saveSlotDraftToLocal();
+      syncToFirebase();
+      renderAll();
+      showToast(`Race ${rNo}${rTime ? " (" + rTime + ")" : ""} sab horses 1/1 par LIVE ho gayi!`);
+    }
+
+    function deleteSingleRaceSlot() {
+      const rNo = Number(document.getElementById("slotRaceNoSelect").value || 1);
+      if (!state.races[rNo]) {
+        showToast(`Race ${rNo} abhi saved nahi hai.`);
+        return;
+      }
+      if (!confirm(`Race ${rNo} ko delete karna hai?`)) return;
+      delete state.races[rNo];
+      const rem = Object.keys(state.races).map(Number).sort((a, b) => a - b);
+      activeRaceNo = rem.length ? rem[0] : 1;
+      syncToFirebase();
+      renderAll();
+      loadSlotEditorForRace();
+      showToast(`Race ${rNo} delete kar di gayi.`);
+    }
+
+    function parseTextToRaces(rawText) {
+      const lines = String(rawText || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsedRaces = {};
+      let detectedCenter = "";
+      let currentRaceNo = null;
+
+      lines.forEach(line => {
+        const cMatch = line.match(/^(?:center|venue|track)\s*[:\-]\s*(.+)$/i);
+        if (cMatch) {
+          detectedCenter = cMatch[1].trim().toUpperCase();
+          return;
+        }
+
+        const rMatch = line.match(/^(?:race|r)\s*[:\-\.#]?\s*(\d+)\b(.*)$/i);
+        if (rMatch) {
+          currentRaceNo = parseInt(rMatch[1], 10);
+          const rest = (rMatch[2] || "").trim();
+          const tMatch = rest.match(/(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?|\d{1,2}\s*(?:AM|PM))/i);
+          if (!parsedRaces[currentRaceNo]) {
+            parsedRaces[currentRaceNo] = {
+              raceNo: currentRaceNo,
+              title: `Race ${currentRaceNo}`,
+              raceTime: tMatch ? tMatch[0].toUpperCase() : "",
+              status: "LIVE",
+              resultRaw: "",
+              winHorse: null,
+              placeHorses: [],
+              horses: []
+            };
+          } else if (tMatch && !parsedRaces[currentRaceNo].raceTime) {
+            parsedRaces[currentRaceNo].raceTime = tMatch[0].toUpperCase();
+          }
+          return;
+        }
+
+        const timeOnlyMatch = line.match(/^time\s*[:\-]\s*(.+)$/i);
+        if (timeOnlyMatch && currentRaceNo !== null && parsedRaces[currentRaceNo]) {
+          parsedRaces[currentRaceNo].raceTime = timeOnlyMatch[1].trim().toUpperCase();
+          return;
+        }
+
+        let hNo = "";
+        let hBody = line;
+        const numLead = line.match(/^(\d{1,2})\s*[\.\-\)\:]\s*(.+)$/);
+        if (numLead) {
+          hNo = numLead[1].trim();
+          hBody = numLead[2].trim();
+        } else {
+          const numSpace = line.match(/^(\d{1,2})\s+([A-Za-z].+)$/);
+          if (numSpace) {
+            hNo = numSpace[1].trim();
+            hBody = numSpace[2].trim();
+          }
+        }
+
+        const hName = hBody.replace(/[,|]+/g, " ").replace(/\s+/g, " ").trim();
+        if (!hName) return;
+
+        if (currentRaceNo === null) {
+          currentRaceNo = 1;
+          parsedRaces[1] = {
+            raceNo: 1,
+            title: "Race 1",
+            raceTime: "",
+            status: "LIVE",
+            resultRaw: "",
+            winHorse: null,
+            placeHorses: [],
+            horses: []
+          };
+        }
+
+        const raceObj = parsedRaces[currentRaceNo];
+        raceObj.status = "LIVE";
+        if (!hNo) hNo = String(raceObj.horses.length + 1);
+
+        const existingIdx = raceObj.horses.findIndex(x => String(x.no) === String(hNo));
+        const horseItem = { no: hNo, name: hName, winOdds: "1/1", placeOdds: "1/1" };
+        if (existingIdx >= 0) raceObj.horses[existingIdx] = horseItem;
+        else raceObj.horses.push(horseItem);
+      });
+
+      return { detectedCenter, parsedRaces };
+    }
+
+    function previewBulkRaceCard() {
+      const txt = document.getElementById("aiTextCatcherInput").value;
+      if (!txt.trim()) {
+        showToast("Pehle race card paste karo.");
+        return;
+      }
+      const { detectedCenter, parsedRaces } = parseTextToRaces(txt);
+      const keys = Object.keys(parsedRaces).map(Number).sort((a, b) => a - b);
+      const box = document.getElementById("bulkPreviewBox");
+      const grid = document.getElementById("bulkPreviewGrid");
+      if (!keys.length) {
+        showToast("Is text mein koi race nahi pakdi gayi.");
+        return;
+      }
+      box.classList.remove("hidden");
+      grid.innerHTML = keys.map(k => {
+        const r = parsedRaces[k];
+        return `<div class="preview-chip">
+          <strong style="color:#fbbf24;">Race ${r.raceNo}</strong> • <strong style="color:#34d399;">${r.raceTime || "No Time"}</strong><br/>
+          <span>${r.horses.length} Horses (1/1) • ${detectedCenter || state.centerName}</span>
+        </div>`;
+      }).join("");
+    }
+
+    function catchTextReplaceAll() {
+      const txt = document.getElementById("aiTextCatcherInput").value;
+      if (!txt.trim()) {
+        showToast("Pehle AI race card text paste kar le bhai.");
+        return;
+      }
+      const { detectedCenter, parsedRaces } = parseTextToRaces(txt);
+      const keys = Object.keys(parsedRaces).map(Number).sort((a, b) => a - b);
+      if (!keys.length) {
+        showToast("Text mein race ya horse nahi mila.");
+        return;
+      }
+      if (detectedCenter) state.centerName = detectedCenter;
+      state.races = parsedRaces;
+      state.settledRaceNos = [];
+      state.bets = [];
+      activeRaceNo = keys[0];
+      saveBulkDraftToLocal();
+      syncToFirebase();
+      renderAll();
+      loadSlotEditorForRace();
+      showToast(`Sabhi ${keys.length} races (1/1 odds) LIVE ho gayi!`);
+    }
+
+    function catchTextMergeRaces() {
+      const txt = document.getElementById("aiTextCatcherInput").value;
+      if (!txt.trim()) {
+        showToast("Pehle AI race card text paste kar le bhai.");
+        return;
+      }
+      const { detectedCenter, parsedRaces } = parseTextToRaces(txt);
+      const keys = Object.keys(parsedRaces).map(Number).sort((a, b) => a - b);
+      if (!keys.length) {
+        showToast("Text mein race ya horse nahi mila.");
+        return;
+      }
+      if (detectedCenter) state.centerName = detectedCenter;
+      if (!Array.isArray(state.settledRaceNos)) state.settledRaceNos = [];
+      keys.forEach(rNo => {
+        state.settledRaceNos = state.settledRaceNos.filter(n => Number(n) !== rNo);
+        state.races[rNo] = parsedRaces[rNo];
+      });
+      activeRaceNo = keys[0];
+      saveBulkDraftToLocal();
+      syncToFirebase();
+      renderAll();
+      loadSlotEditorForRace();
+      showToast(`${keys.length} races add hokar LIVE ho gayi!`);
+    }
+
+    function selectCountryTab(code) {
+      state.countryCode = code;
+      ["AU", "IN", "FR", "GB"].forEach(c => {
+        const el = document.getElementById("ctTab" + c);
+        if (el) el.classList.toggle("active", c === code);
+      });
+      if (isAdminViewActive()) {
+        const sel = document.getElementById("adminCountrySelect");
+        if (sel) sel.value = code;
+        syncToFirebase();
+      } else {
+        persistLocalOnly();
+      }
+    }
+
+    function openWalletTab(tab) {
+      const drawer = document.getElementById("customerWalletDrawer");
+      if (!drawer) return;
+      drawer.classList.remove("hidden");
+
+      const isDep = tab === "deposit";
+      document.getElementById("walletDepositPanel").classList.toggle("hidden", !isDep);
+      document.getElementById("walletWithdrawPanel").classList.toggle("hidden", isDep);
+      document.getElementById("walletTabDepositBtn").className = "btn " + (isDep ? "btn-green" : "btn-ghost");
+      document.getElementById("walletTabWithdrawBtn").className = "btn " + (!isDep ? "btn-red" : "btn-ghost");
+      if (isDep) switchDepositPayMode("upi");
+      renderWalletPaymentInfo();
+      renderCustomerRequests();
+    }
+
+    function closeWalletDrawer() {
+      document.getElementById("customerWalletDrawer").classList.add("hidden");
+    }
+
+    function switchDepositPayMode(mode) {
+      ["upi", "qr", "bank"].forEach(m => {
+        const cap = m.charAt(0).toUpperCase() + m.slice(1);
+        document.getElementById("payMode" + cap).classList.toggle("active", m === mode);
+        document.getElementById("depositMode" + cap + "Box").classList.toggle("hidden", m !== mode);
+      });
+    }
+
+    function launchCustomerUpiApp() {
+      const upiId = (state.upiConfig && state.upiConfig.upiId) || "";
+      const payeeName = (state.upiConfig && state.upiConfig.payeeName) || "INDIA RACE LIVE";
+      const amt = parseFloat(document.getElementById("buyPointsAmt").value || "0");
+      if (!upiId) {
+        showToast("Admin UPI ID abhi set nahi hai.");
+        return;
+      }
+      if (!amt || amt <= 0) {
+        showToast("Pehle kitne points/amount bhejne hain woh upar daalo.");
+        document.getElementById("buyPointsAmt").focus();
+        return;
+      }
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${encodeURIComponent(amt.toFixed(2))}&cu=INR&tn=${encodeURIComponent("Points_" + (currentUser?.id || ""))}`;
+      window.location.href = upiUrl;
+    }
+
+    function handleAdminQrUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        if (!state.upiConfig) state.upiConfig = { upiId: "", payeeName: "INDIA RACE LIVE", qrDataUrl: "" };
+        state.upiConfig.qrDataUrl = e.target.result;
+        renderWalletPaymentInfo();
+        showToast("QR Scanner image load ho gayi — ab Save button dabao.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearAdminQrOnly() {
+      if (!state.upiConfig) state.upiConfig = { upiId: "", payeeName: "INDIA RACE LIVE", qrDataUrl: "" };
+      state.upiConfig.qrDataUrl = "";
+      syncToFirebase();
+      renderAll();
+      showToast("QR image hata di gayi.");
+    }
+
+    function saveAdminPaymentDetails() {
+      if (!state.upiConfig) state.upiConfig = { upiId: "", payeeName: "INDIA RACE LIVE", qrDataUrl: "" };
+      if (!state.bankConfig) state.bankConfig = { holder: "", bankName: "", accNo: "", ifsc: "" };
+
+      state.upiConfig.upiId = document.getElementById("adminUpiIdInput").value.trim();
+      state.upiConfig.payeeName = document.getElementById("adminPayeeNameInput").value.trim() || "INDIA RACE LIVE";
+      state.bankConfig.holder = document.getElementById("adminBankHolderInput").value.trim();
+      state.bankConfig.bankName = document.getElementById("adminBankNameInput").value.trim();
+      state.bankConfig.accNo = document.getElementById("adminBankAccNoInput").value.trim();
+      state.bankConfig.ifsc = document.getElementById("adminBankIfscInput").value.trim().toUpperCase();
+
+      syncToFirebase();
+      renderAll();
+      showToast("UPI ID, Scanner & Bank Account details save/update ho gaye!");
+    }
+
+    function submitDepositRequest() {
+      if (!currentUser) return;
+      const amt = parseInt(document.getElementById("buyPointsAmt").value || "0", 10);
+      const utr = document.getElementById("buyPointsUtr").value.trim();
+      if (!amt || amt <= 0) {
+        showToast("Sahi points amount daalo.");
+        return;
+      }
+      if (!utr) {
+        showToast("Payment karne ke baad UTR number daalo.");
+        return;
+      }
+      if (!Array.isArray(state.paymentRequests)) state.paymentRequests = [];
+      const reqObj = {
+        id: "REQ_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        type: "DEPOSIT",
+        userId: currentUser.id,
+        amount: amt,
+        utr,
+        account: "",
+        status: "PENDING",
+        time: new Date().toLocaleTimeString()
+      };
+      state.paymentRequests.push(reqObj);
+      knownPendingRequestIds.add(reqObj.id);
+      document.getElementById("buyPointsAmt").value = "";
+      document.getElementById("buyPointsUtr").value = "";
+      syncToFirebase();
+      renderAll();
+      playAlertSound(true);
+      showToast("UTR submit ho gaya! Admin ko alert beep chala gaya hai.");
+    }
+
+    function submitWithdrawRequest() {
+      if (!currentUser) return;
+      const freshUser = state.users[currentUser.id] || currentUser;
+      const amt = parseInt(document.getElementById("withdrawPointsAmt").value || "0", 10);
+      const acc = document.getElementById("withdrawAccountDetail").value.trim();
+      if (!amt || amt <= 0) {
+        showToast("Sahi withdrawal points daalo.");
+        return;
+      }
+      if (!acc) {
+        showToast("Apni UPI ID ya Bank Account detail daalo.");
+        return;
+      }
+      const avail = Number(freshUser.balance || 0) - getUserExposure();
+      if (amt > avail) {
+        showToast("Available balance se zyada withdrawal nahi ho sakta.");
+        return;
+      }
+      if (!Array.isArray(state.paymentRequests)) state.paymentRequests = [];
+      const reqObj = {
+        id: "REQ_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        type: "WITHDRAW",
+        userId: freshUser.id,
+        amount: amt,
+        utr: "",
+        account: acc,
+        status: "PENDING",
+        time: new Date().toLocaleTimeString()
+      };
+      state.paymentRequests.push(reqObj);
+      knownPendingRequestIds.add(reqObj.id);
+      document.getElementById("withdrawPointsAmt").value = "";
+      document.getElementById("withdrawAccountDetail").value = "";
+      syncToFirebase();
+      renderAll();
+      playAlertSound(true);
+      showToast("Withdrawal request bhej di gayi! Approve hone par points katenge.");
+    }
+
+    function approvePaymentRequest(reqId) {
+      if (!isAdminViewActive()) return;
+      const req = (state.paymentRequests || []).find(r => r.id === reqId);
+      if (!req || req.status !== "PENDING") return;
+      const user = state.users[req.userId];
+      if (!user) return;
+
+      const amt = Number(req.amount || 0);
+      const prevBal = Number(user.balance || 0);
+
+      if (req.type === "DEPOSIT") {
+        user.balance = prevBal + amt;
+        req.status = "APPROVED";
+        addLedgerEntry(user.id, `Deposit Approved (UTR: ${req.utr})`, amt, user.balance);
+        showToast(`${user.id} ke account mein +${amt.toLocaleString()} points add ho gaye!`);
+      } else if (req.type === "WITHDRAW") {
+        const avail = prevBal - getUserExposureForUser(user.id);
+        if (amt > avail) {
+          showToast(`${user.id} ke paas kaafi available points nahi hain.`);
+          return;
+        }
+        user.balance = prevBal - amt;
+        req.status = "APPROVED";
+        addLedgerEntry(user.id, `Withdraw Approved (${req.account})`, -amt, user.balance);
+        showToast(`${user.id} ke account se -${amt.toLocaleString()} points kat gaye!`);
+      }
+
+      if (currentUser && currentUser.id === user.id) currentUser = user;
+      syncToFirebase();
+      renderAll();
+    }
+
+    function rejectPaymentRequest(reqId) {
+      if (!isAdminViewActive()) return;
+      const req = (state.paymentRequests || []).find(r => r.id === reqId);
+      if (!req || req.status !== "PENDING") return;
+      req.status = "REJECTED";
+      syncToFirebase();
+      renderAll();
+      showToast("Request reject kar di gayi.");
+    }
+
+    function toggleLiveTvBox() {
+      tvOpen = !tvOpen;
+      document.getElementById("liveTvContainer").classList.toggle("hidden", !tvOpen);
+      if (tvOpen) refreshTvPlayer(true);
+    }
+
+    function switchTvChannel(chNo) {
+      activeTvChannel = chNo;
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById("tvTab" + n);
+        if (btn) btn.classList.toggle("active", n === chNo);
+      });
+      refreshTvPlayer(true);
+    }
+
+    function isTelegramStreamLink(url) {
+      return /(?:^https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\//i.test((url || "").trim());
+    }
+
+    function normalizeStreamEmbed(url) {
+      const u = (url || "").trim();
+      if (!u) return { type: "none", src: "" };
+      if (isTelegramStreamLink(u)) return { type: "telegram", src: u.startsWith("http") ? u : "https://" + u };
+      const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_\-]{6,})/);
+      if (ytMatch) return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=0&rel=0` };
+      if (/\.m3u8(\?|$)/i.test(u)) return { type: "hls", src: u };
+      if (/\.(mp4|webm|ogg)(\?|$)/i.test(u)) return { type: "video", src: u };
+      return { type: "iframe", src: u };
+    }
+
+    function refreshTvPlayer(forceReload = false) {
+      const chObj = (state.tvChannels && state.tvChannels[activeTvChannel]) || { name: `TV ${activeTvChannel}`, url: "" };
+      const chosenUrl = (chObj.url || "").trim();
+      const titleEl = document.getElementById("tvStreamTitle");
+      if (titleEl) titleEl.textContent = `${chObj.name || "TV " + activeTvChannel} (Channel ${activeTvChannel})`;
+
+      const extLink = document.getElementById("tvExternalOpenLink");
+      const safeHref = chosenUrl ? (chosenUrl.startsWith("http") ? chosenUrl : "https://" + chosenUrl) : "#";
+      if (extLink) {
+        extLink.href = safeHref;
+        extLink.classList.toggle("hidden", !chosenUrl);
+      }
+
+      const cacheKey = `${activeTvChannel}_${chosenUrl}`;
+      if (!forceReload && loadedTvKey === cacheKey) return;
+      loadedTvKey = cacheKey;
+
+      const viewport = document.getElementById("tvViewport");
+      if (!viewport) return;
+      if (hlsInstance) {
+        try { hlsInstance.destroy(); } catch (e) {}
+        hlsInstance = null;
+      }
+      if (!chosenUrl) {
+        viewport.innerHTML = `<div style="color:var(--muted); font-size:12px;">TV ${activeTvChannel} link set nahi hai.</div>`;
+        return;
+      }
+      const parsed = normalizeStreamEmbed(chosenUrl);
+      if (parsed.type === "telegram") {
+        viewport.innerHTML = `<div style="text-align:center; padding:16px;"><div style="font-size:13px; font-weight:800; color:#38bdf8; margin-bottom:8px;">${chObj.name} — Telegram Live</div><a href="${parsed.src}" target="_blank" class="btn btn-primary" style="text-decoration:none;">Open Telegram Stream</a></div>`;
+      } else if (parsed.type === "hls") {
+        viewport.innerHTML = `<video id="liveHlsVideo" controls autoplay playsinline></video>`;
+        const video = document.getElementById("liveHlsVideo");
+        if (window.Hls && Hls.isSupported()) {
+          hlsInstance = new Hls();
+          hlsInstance.loadSource(parsed.src);
+          hlsInstance.attachMedia(video);
+        } else video.src = parsed.src;
+      } else if (parsed.type === "video") {
+        viewport.innerHTML = `<video src="${parsed.src}" controls autoplay playsinline></video>`;
+      } else {
+        viewport.innerHTML = `<iframe src="${parsed.src}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      }
+    }
+
+    function saveCenterNameOnly() {
+      const cName = document.getElementById("adminCenterInput").value.trim().toUpperCase();
+      const cCode = document.getElementById("adminCountrySelect").value || "IN";
+      if (cName) state.centerName = cName;
+      state.countryCode = cCode;
+      syncToFirebase();
+      renderAll();
+      showToast("Center & Country saved!");
+    }
+
+    function saveSingleTvChannel(chNo) {
+      const nameInp = document.getElementById(`tv${chNo}NameInput`).value.trim();
+      const urlInp = document.getElementById(`tv${chNo}UrlInput`).value.trim();
+      if (!state.tvChannels) state.tvChannels = {};
+      state.tvChannels[chNo] = { name: nameInp || `TV ${chNo}`, url: urlInp };
+      loadedTvKey = "";
+      syncToFirebase();
+      if (tvOpen && activeTvChannel === chNo) refreshTvPlayer(true);
+      showToast(`TV ${chNo} live link saved!`);
+    }
+
+    function switchAuthTab(tab) {
+      ["login", "signup", "reset"].forEach(t => {
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+        document.getElementById("form" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+      });
+      document.getElementById("authMsg").textContent = "";
+    }
+
+    function enterUserSession(userObj) {
+      currentUser = userObj;
+      try { localStorage.setItem(SESSION_KEY, userObj.id); } catch (e) {}
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      document.getElementById("userStatsBar").classList.remove("hidden");
+      renderAll();
+    }
+
+    function handleLogin() {
+      const id = document.getElementById("loginId").value.trim();
+      const pass = document.getElementById("loginPass").value.trim();
+      const user = state.users[id];
+      if (!user || user.password !== pass) {
+        document.getElementById("authMsg").textContent = "Invalid User ID or Password.";
+        return;
+      }
+      if (user.active === false) {
+        document.getElementById("authMsg").textContent = "ID is blocked.";
+        return;
+      }
+      enterUserSession(user);
+    }
+
+    function handleSignup() {
+      const id = document.getElementById("signupId").value.trim();
+      const pass = document.getElementById("signupPass").value.trim();
+      const phone = document.getElementById("signupPhone").value.trim();
+      if (!id || !pass) {
+        document.getElementById("authMsg").textContent = "Enter ID and Password.";
+        return;
+      }
+      if (state.users[id]) {
+        document.getElementById("authMsg").textContent = "ID already exists.";
+        return;
+      }
+      const newUser = { id, password: pass, phone, balance: 0, active: true };
+      state.users[id] = newUser;
+      addLedgerEntry(id, "ID Created (0 Pts)", 0, 0);
+      syncToFirebase();
+      enterUserSession(newUser);
+      showToast(`ID '${id}' ban gayi! Points add karne ke liye Deposit dabao.`);
+    }
+
+    function handleResetPassword() {
+      const id = document.getElementById("resetId").value.trim();
+      const verifyVal = document.getElementById("resetPhone").value.trim();
+      const newPass = document.getElementById("resetNewPass").value.trim();
+      const user = state.users[id];
+      if (!user) {
+        document.getElementById("authMsg").textContent = "ID not found.";
+        return;
+      }
+      if (verifyVal && verifyVal !== user.password && verifyVal !== user.phone) {
+        document.getElementById("authMsg").textContent = "Current password or mobile mismatch.";
+        return;
+      }
+      if (!newPass) {
+        document.getElementById("authMsg").textContent = "Enter new password.";
+        return;
+      }
+      user.password = newPass;
+      syncToFirebase();
+      renderAll();
+      document.getElementById("authMsg").textContent = "Password updated!";
+    }
+
+    function toggleCustomerPassBox() {
+      document.getElementById("customerPassBox").classList.toggle("hidden");
+    }
+
+    function handleCustomerOwnPasswordChange() {
+      if (!currentUser) return;
+      const oldPass = document.getElementById("custOldPass").value.trim();
+      const newPass = document.getElementById("custNewPass").value.trim();
+      const user = state.users[currentUser.id];
+      if (!user) return;
+      if (oldPass && oldPass !== user.password) {
+        showToast("Wrong current password.");
+        return;
+      }
+      if (!newPass) {
+        showToast("Enter new password.");
+        return;
+      }
+      user.password = newPass;
+      currentUser.password = newPass;
+      document.getElementById("custOldPass").value = "";
+      document.getElementById("custNewPass").value = "";
+      document.getElementById("customerPassBox").classList.add("hidden");
+      syncToFirebase();
+      renderAll();
+      showToast("Password updated!");
+    }
+
+    function adminCreateUserId() {
+      const id = document.getElementById("adminNewUserId").value.trim();
+      const pass = document.getElementById("adminNewUserPass").value.trim();
+      const phone = document.getElementById("adminNewUserPhone").value.trim();
+      if (!id || !pass) {
+        showToast("Enter User ID & Password.");
+        return;
+      }
+      if (state.users[id]) {
+        showToast("ID already exists.");
+        return;
+      }
+      state.users[id] = { id, password: pass, phone, balance: 0, active: true };
+      addLedgerEntry(id, "Admin Created ID (0 Pts)", 0, 0);
+      document.getElementById("adminNewUserId").value = "";
+      document.getElementById("adminNewUserPass").value = "";
+      document.getElementById("adminNewUserPhone").value = "";
+      syncToFirebase();
+      renderAll();
+      showToast(`ID '${id}' created!`);
+    }
+
+    function toggleIdsHiddenLayer() {
+      idsLayerExpanded = !idsLayerExpanded;
+      document.getElementById("idsHiddenLayerContent").classList.toggle("hidden", !idsLayerExpanded);
+      document.getElementById("idsLayerTriggerLabel").textContent = idsLayerExpanded
+        ? "▼ HIDE ALL ACTIVE IDs (A–Z)"
+        : "▶ SHOW ALL ACTIVE IDs (A–Z)";
+      if (idsLayerExpanded) renderAdminUsersTable();
+    }
+
+    function selectUserForPoints(uid) {
+      document.getElementById("targetUserIdInput").value = uid;
+      document.getElementById("targetUserPointsInput").focus();
+    }
+
+    function toggleUserActive(uid) {
+      const u = state.users[uid];
+      if (!u) return;
+      u.active = u.active === false ? true : false;
+      syncToFirebase();
+      renderAll();
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      adminUnlocked = false;
+      try {
+        localStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
+      closeWalletDrawer();
+      closeBetSlip();
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("userStatsBar").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      renderActiveRaceBoard();
+    }
+
+    function parseOddsRatio(oddsStr) {
+      if (!oddsStr || oddsStr === "-") return null;
+      const parts = String(oddsStr).split("/");
+      if (parts.length === 2) {
+        const num = parseFloat(parts[0]);
+        const den = parseFloat(parts[1]);
+        if (!isNaN(num) && !isNaN(den) && den > 0) return num / den;
+      }
+      const val = parseFloat(oddsStr);
+      return isNaN(val) ? null : val;
+    }
+
+    function formatPaiseAsOdds(paise) {
+      const p = Math.max(10, Math.round(paise));
+      if (p % 100 === 0) return `${p / 100}/1`;
+      return `${p}/100`;
+    }
+
+    function adjustOddsValue(currentOddsStr, direction) {
+      let num = 1, den = 1;
+      if (currentOddsStr && currentOddsStr !== "-") {
+        const parts = String(currentOddsStr).split("/");
+        if (parts.length === 2) {
+          num = parseFloat(parts[0]) || 1;
+          den = parseFloat(parts[1]) || 1;
+        } else {
+          num = parseFloat(currentOddsStr) || 1;
+          den = 1;
+        }
+      }
+      const frac = num / den;
+      if (oddsStepMode === "10p") {
+        let paise = Math.round(frac * 100) + direction * 10;
+        if (paise < 10) paise = 10;
+        return formatPaiseAsOdds(paise);
+      } else {
+        const rupeeStep = oddsStepMode === "1rs" ? 1 : oddsStepMode === "2rs" ? 2 : 3;
+        let nextVal = Math.round(frac) + direction * rupeeStep;
+        if (nextVal < 1) nextVal = 1;
+        return `${nextVal}/1`;
+      }
+    }
+
+    function getUserExposureForUser(userId) {
+      return state.bets
+        .filter(b => b.userId === userId && b.status === "OPEN")
+        .reduce((sum, b) => sum + Number(b.amount || 0), 0);
+    }
+
+    function getUserExposure() {
+      if (!currentUser) return 0;
+      return getUserExposureForUser(currentUser.id);
+    }
+
+    function getHorseLoad(raceNo, horseNo, market) {
+      return state.bets
+        .filter(b => Number(b.raceNo) === Number(raceNo) && String(b.horseNo) === String(horseNo) && b.market === market && b.status === "OPEN")
+        .reduce((sum, b) => sum + Number(b.amount || 0), 0);
+    }
+
+    function getLiveRaceNumbers() {
+      const settledSet = new Set((state.settledRaceNos || []).map(Number));
+      return Object.keys(state.races || {})
+        .map(Number)
+        .filter(n => {
+          const r = state.races[n];
+          return r && !settledSet.has(n) && r.status !== "SETTLED";
+        })
+        .sort((a, b) => a - b);
+    }
+
+    function selectRaceNumber(rNo, shouldScroll = true) {
+      activeRaceNo = Number(rNo);
+      closeBetSlip();
+      renderAll();
+      if (isAdminViewActive()) {
+        const sel = document.getElementById("slotRaceNoSelect");
+        if (sel) {
+          sel.value = String(activeRaceNo);
+          loadSlotEditorForRace();
+        }
+      }
+      if (shouldScroll) {
+        const cardEl = document.getElementById("activeRaceCardSection");
+        if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function renderAll() {
+      updateLiveClock();
+      renderPendingBadge();
+      if (currentUser || isAdminViewActive()) {
+        if (currentUser) renderTopStats();
+        if (!document.getElementById("customerWalletDrawer").classList.contains("hidden")) {
+          renderWalletPaymentInfo();
+          renderCustomerRequests();
+        }
+        renderVenueAndTimeBoxes();
+        renderActiveRaceBoard();
+        if (currentUser) {
+          renderMyBets();
+          renderMyLedger();
+        }
+      }
+      if (isAdminViewActive()) renderAdminEditor();
+    }
+
+    function renderPendingBadge() {
+      const pendingCount = (state.paymentRequests || []).filter(r => r.status === "PENDING").length;
+      const badge = document.getElementById("hdrAdminAlertBadge");
+      if (badge) {
+        badge.textContent = String(pendingCount);
+        badge.classList.toggle("hidden", pendingCount === 0);
+      }
+    }
+
+    function renderTopStats() {
+      const freshUser = state.users[currentUser.id] || currentUser;
+      document.getElementById("hdrUserId").textContent = freshUser.id;
+      document.getElementById("hdrBalance").textContent = Number(freshUser.balance || 0).toLocaleString();
+      document.getElementById("hdrExposure").textContent = Number(getUserExposure()).toLocaleString();
+    }
+
+    function renderWalletPaymentInfo() {
+      const uCfg = state.upiConfig || { upiId: "8930074966@upi", payeeName: "INDIA RACE LIVE", qrDataUrl: "" };
+      const bCfg = state.bankConfig || { holder: "", bankName: "", accNo: "", ifsc: "" };
+
+      const upiEl = document.getElementById("dispAdminUpiId");
+      if (upiEl) upiEl.textContent = uCfg.upiId || "Not Set";
+
+      const qrImg = document.getElementById("dispAdminQrImg");
+      const noQrTxt = document.getElementById("dispNoQrText");
+      if (qrImg && noQrTxt) {
+        if (uCfg.qrDataUrl) {
+          qrImg.src = uCfg.qrDataUrl;
+          qrImg.classList.remove("hidden");
+          noQrTxt.classList.add("hidden");
+        } else {
+          qrImg.classList.add("hidden");
+          noQrTxt.classList.remove("hidden");
+        }
+      }
+
+      const hEl = document.getElementById("dispBankHolder");
+      const bnEl = document.getElementById("dispBankName");
+      const acEl = document.getElementById("dispBankAccNo");
+      const ifEl = document.getElementById("dispBankIfsc");
+      if (hEl) hEl.textContent = bCfg.holder || "Not Set";
+      if (bnEl) bnEl.textContent = bCfg.bankName || "Not Set";
+      if (acEl) acEl.textContent = bCfg.accNo || "Not Set";
+      if (ifEl) ifEl.textContent = bCfg.ifsc || "Not Set";
+    }
+
+    function renderCustomerRequests() {
+      if (!currentUser) return;
+      const mine = (state.paymentRequests || []).filter(r => r.userId === currentUser.id).slice().reverse();
+      const depBox = document.getElementById("myDepositReqList");
+      const witBox = document.getElementById("myWithdrawReqList");
+
+      const deps = mine.filter(r => r.type === "DEPOSIT");
+      const wits = mine.filter(r => r.type === "WITHDRAW");
+
+      if (depBox) {
+        depBox.innerHTML = deps.length ? deps.map(r => {
+          const stCls = r.status === "APPROVED" ? "tag-win" : r.status === "REJECTED" ? "tag-lost" : "tag-open";
+          return `<div class="req-card"><div><strong>${Number(r.amount).toLocaleString()} Pts</strong> • UTR: <code>${r.utr}</code></div><span class="${stCls}">${r.status}</span></div>`;
+        }).join("") : "";
+      }
+
+      if (witBox) {
+        witBox.innerHTML = wits.length ? wits.map(r => {
+          const stCls = r.status === "APPROVED" ? "tag-win" : r.status === "REJECTED" ? "tag-lost" : "tag-open";
+          return `<div class="req-card"><div><strong>${Number(r.amount).toLocaleString()} Pts</strong> • ${r.account}</div><span class="${stCls}">${r.status}</span></div>`;
+        }).join("") : "";
+      }
+    }
+
+    function renderVenueAndTimeBoxes() {
+      const cCode = state.countryCode || "IN";
+      ["AU", "IN", "FR", "GB"].forEach(c => {
+        const el = document.getElementById("ctTab" + c);
+        if (el) el.classList.toggle("active", c === cCode);
+      });
+
+      document.getElementById("displayCenterName").textContent = state.centerName || "HYDERABAD";
+      const liveRaceNos = getLiveRaceNumbers();
+      const countToShow = liveRaceNos.length;
+      document.getElementById("raceCountBadge").textContent = `${countToShow} ${countToShow === 1 ? "RACE" : "RACES"} LIVE`;
+
+      const numStrip = document.getElementById("raceNumberStrip");
+      const grid = document.getElementById("raceTimeBoxesGrid");
+      numStrip.innerHTML = "";
+      grid.innerHTML = "";
+
+      if (!liveRaceNos.length) {
+        grid.innerHTML = `<div style="font-size:11px; color:var(--muted);">Koi live race baaki nahi hai. Admin mein naya race card LIVE karo.</div>`;
+        return;
+      }
+
+      if (!liveRaceNos.includes(activeRaceNo)) activeRaceNo = liveRaceNos[0];
+
+      liveRaceNos.forEach(rNo => {
+        const r = state.races[rNo];
+        const isActive = rNo === activeRaceNo;
+
+        const numBtn = document.createElement("button");
+        numBtn.type = "button";
+        numBtn.className = "race-num-btn" + (isActive ? " active" : "");
+        numBtn.textContent = `${rNo}`;
+        numBtn.title = `Open Race ${rNo}${r.raceTime ? " (" + r.raceTime + ")" : ""}`;
+        numBtn.onclick = () => selectRaceNumber(rNo, true);
+        numStrip.appendChild(numBtn);
+
+        const box = document.createElement("div");
+        box.className = "time-box" + (isActive ? " active" : "");
+        const topLabel = r.raceTime ? r.raceTime : `R${rNo}`;
+        const subLabel = `R${rNo} • ${(r.horses || []).length}H`;
+        box.innerHTML = `
+          <div class="time-box-clock">${topLabel}</div>
+          <div class="time-box-meta">${subLabel}</div>
+        `;
+        box.onclick = () => selectRaceNumber(rNo, true);
+        grid.appendChild(box);
+      });
+    }
+
+    function renderInlineAdminOddsButtons(horseIndex, field) {
+      if (!isAdminViewActive()) return "";
+      return `
+        <div class="inline-pm-row" onclick="event.stopPropagation()">
+          <button type="button" class="inline-pm-btn inline-pm-minus" onclick="adminStepHorseOdds(${horseIndex}, '${field}', -1)">-</button>
+          <button type="button" class="inline-pm-btn inline-pm-plus" onclick="adminStepHorseOdds(${horseIndex}, '${field}', 1)">+</button>
+        </div>
+      `;
+    }
+
+    function renderActiveRaceBoard() {
+      const showAdminOddsUi = isAdminViewActive();
+      const liveRaceNos = getLiveRaceNumbers();
+      if (liveRaceNos.length && !liveRaceNos.includes(activeRaceNo)) {
+        activeRaceNo = liveRaceNos[0];
+      }
+
+      const race = (liveRaceNos.length && state.races[activeRaceNo]) ? state.races[activeRaceNo] : null;
+      const tbody = document.getElementById("boardTableBody");
+      tbody.innerHTML = "";
+
+      const stepBar = document.getElementById("inlineAdminStepBar");
+      if (stepBar) stepBar.classList.toggle("hidden", !showAdminOddsUi || !race);
+
+      if (!race) {
+        document.getElementById("activeRaceTitle").textContent = "RACE CARD";
+        document.getElementById("activeRaceTimeTag").textContent = "";
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:16px; color:var(--muted);">Abhi koi active live card nahi hai.</td></tr>`;
+        return;
+      }
+
+      document.getElementById("activeRaceTitle").textContent = `RACE ${race.raceNo}`;
+      document.getElementById("activeRaceTimeTag").textContent = race.raceTime ? `• ${race.raceTime}` : "";
+      const badge = document.getElementById("activeRaceStatusBadge");
+      badge.textContent = race.status;
+      badge.className = "badge-status st-" + race.status;
+
+      const hint = document.getElementById("raceRuleHint");
+      if (race.status === "GO") hint.textContent = "GO: Odds closed";
+      else hint.textContent = "Tap WIN or PLACE box to bet";
+
+      const showOdds = race.status !== "GO";
+      const canBet = race.status === "LIVE";
+      const horses = race.horses || [];
+
+      if (!horses.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:14px; color:var(--muted);">Race ${race.raceNo} mein koi horse nahi hai.</td></tr>`;
+        return;
+      }
+
+      horses.forEach((h, hIdx) => {
+        const winDisplay = showOdds ? (h.winOdds || "1/1") : "-";
+        const placeDisplay = showOdds ? (h.placeOdds || "1/1") : "-";
+        const clickable = canBet && showOdds && Boolean(currentUser);
+
+        const userPointers = currentUser
+          ? state.bets
+              .filter(b => b.userId === currentUser.id && Number(b.raceNo) === Number(race.raceNo) && String(b.horseNo) === String(h.no) && b.status === "OPEN")
+              .reduce((sum, b) => sum + Number(b.amount || 0), 0)
+          : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="horse-info">
+              <div class="horse-no">${h.no}</div>
+              <div class="horse-name-wrap">
+                <div class="horse-name">${h.name}</div>
+                ${userPointers > 0 ? `<span class="pointer-tag">Bet: ${userPointers.toLocaleString()}</span>` : ""}
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="odds-cell-wrap">
+              <div class="odds-box win-box ${!clickable ? "locked-or-empty" : ""}"
+                   onclick="onOddsBoxClick('${h.no}', '${String(h.name).replace(/'/g, "\\'")}', 'WIN', '${winDisplay}', ${clickable})">
+                ${winDisplay}
+              </div>
+              ${showAdminOddsUi ? renderInlineAdminOddsButtons(hIdx, "winOdds") : ""}
+            </div>
+          </td>
+          <td class="left-shift-cell">
+            <div class="odds-cell-wrap">
+              <div class="odds-box place-box ${!clickable ? "locked-or-empty" : ""}"
+                   onclick="onOddsBoxClick('${h.no}', '${String(h.name).replace(/'/g, "\\'")}', 'PLACE', '${placeDisplay}', ${clickable})">
+                ${placeDisplay}
+              </div>
+              ${showAdminOddsUi ? renderInlineAdminOddsButtons(hIdx, "placeOdds") : ""}
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function onOddsBoxClick(horseNo, horseName, market, oddsVal, allowed) {
+      if (!allowed || oddsVal === "-") {
+        showToast("Bet lagane ke liye ID se login aur LIVE race zaroori hai.");
+        return;
+      }
+      draftBet = { raceNo: activeRaceNo, horseNo, horseName, market, odds: oddsVal };
+      document.getElementById("slipHorseTitle").textContent = `#${horseNo} ${horseName}`;
+      const badge = document.getElementById("slipMarketBadge");
+      badge.textContent = market;
+      badge.className = "badge-status " + (market === "WIN" ? "st-LIVE" : "st-GO");
+      document.getElementById("slipOdds").value = oddsVal;
+      document.getElementById("slipAmount").value = "";
+      document.getElementById("slipProfit").textContent = "0";
+      const slipEl = document.getElementById("betSlipBox");
+      slipEl.classList.remove("hidden");
+      slipEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.getElementById("slipAmount").focus();
+    }
+
+    function addQuickStake(pts) {
+      const inp = document.getElementById("slipAmount");
+      inp.value = (parseInt(inp.value || "0", 10) || 0) + pts;
+      updateSlipProfit();
+    }
+
+    function clearDraftSlip() {
+      document.getElementById("slipAmount").value = "";
+      updateSlipProfit();
+    }
+
+    function closeBetSlip() {
+      draftBet = null;
+      document.getElementById("betSlipBox").classList.add("hidden");
+    }
+
+    function updateSlipProfit() {
+      if (!draftBet) return;
+      const amt = parseFloat(document.getElementById("slipAmount").value || "0");
+      const ratio = parseOddsRatio(draftBet.odds) || 1;
+      document.getElementById("slipProfit").textContent = (amt > 0 ? Math.round(amt * ratio) : 0).toLocaleString();
+    }
+
+    function confirmPlaceBet() {
+      if (!draftBet || !currentUser) return;
+      const race = state.races[draftBet.raceNo];
+      if (!race || race.status !== "LIVE") {
+        showToast("Race is not LIVE.");
+        closeBetSlip();
+        return;
+      }
+      const amount = parseInt(document.getElementById("slipAmount").value || "0", 10);
+      if (!amount || amount <= 0) {
+        showToast("Enter valid points.");
+        return;
+      }
+      const freshUser = state.users[currentUser.id];
+      const available = Number(freshUser.balance || 0) - getUserExposure();
+      if (amount > available) {
+        showToast("Insufficient points balance.");
+        return;
+      }
+      state.bets.push({
+        id: "BET_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        userId: freshUser.id,
+        raceNo: race.raceNo,
+        horseNo: draftBet.horseNo,
+        horseName: draftBet.horseName,
+        market: draftBet.market,
+        lockedOdds: draftBet.odds,
+        amount,
+        status: "OPEN",
+        payoutDelta: 0,
+        timestamp: new Date().toLocaleTimeString()
+      });
+      closeBetSlip();
+      syncToFirebase();
+      renderAll();
+      showToast("Bet placed!");
+    }
+
+    function renderMyBets() {
+      if (!currentUser) return;
+      const container = document.getElementById("myBetsContainer");
+      const myBets = state.bets.filter(b => b.userId === currentUser.id).slice().reverse();
+      if (!myBets.length) {
+        container.innerHTML = `<div style="font-size:11px; color:var(--muted);">No bets placed yet.</div>`;
+        return;
+      }
+      container.innerHTML = myBets.map(b => {
+        const tag =
+          b.status === "WON" ? `<span class="tag-win">WON +${Number(b.payoutDelta || 0).toLocaleString()}</span>` :
+          b.status === "LOST" ? `<span class="tag-lost">LOST -${Number(b.amount || 0).toLocaleString()}</span>` :
+          b.status === "REFUNDED" ? `<span class="tag-refund">REFUND</span>` :
+          `<span class="tag-open">OPEN</span>`;
+        return `
+          <div class="bet-item">
+            <div>
+              <strong>R${b.raceNo}</strong> • #${b.horseNo} <strong>${b.horseName}</strong> •
+              <span style="color:#38bdf8; font-weight:700;">${b.market}</span> @ <strong>${b.lockedOdds}</strong>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; padding-right:18px;">
+              <span>Amt: <strong>${Number(b.amount).toLocaleString()}</strong></span>
+              ${tag}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMyLedger() {
+      if (!currentUser) return;
+      const container = document.getElementById("myLedgerContainer");
+      const items = (state.ledger || []).filter(x => x.userId === currentUser.id).slice().reverse().slice(0, 20);
+      if (!items.length) {
+        container.innerHTML = `<div style="font-size:11px; color:var(--muted);">No ledger entries yet.</div>`;
+        return;
+      }
+      container.innerHTML = items.map(x => {
+        const d = Number(x.delta || 0);
+        const sign = d > 0 ? `+${d.toLocaleString()}` : d.toLocaleString();
+        const col = d > 0 ? "#34d399" : d < 0 ? "#fca5a5" : "#cbd5e1";
+        return `
+          <div class="bet-item">
+            <div><strong>${x.title}</strong> <span style="color:var(--muted);">(${x.time})</span></div>
+            <div style="padding-right:18px;">
+              <span style="color:${col}; font-weight:800; margin-right:8px;">${sign}</span>
+              <span>Bal: <strong>${Number(x.balanceAfter || 0).toLocaleString()}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function populateAdminInputsFromState() {
+      document.getElementById("adminCountrySelect").value = state.countryCode || "IN";
+      document.getElementById("adminCenterInput").value = state.centerName || "";
+      document.getElementById("adminUpiIdInput").value = (state.upiConfig && state.upiConfig.upiId) || "";
+      document.getElementById("adminPayeeNameInput").value = (state.upiConfig && state.upiConfig.payeeName) || "";
+      document.getElementById("adminBankHolderInput").value = (state.bankConfig && state.bankConfig.holder) || "";
+      document.getElementById("adminBankNameInput").value = (state.bankConfig && state.bankConfig.bankName) || "";
+      document.getElementById("adminBankAccNoInput").value = (state.bankConfig && state.bankConfig.accNo) || "";
+      document.getElementById("adminBankIfscInput").value = (state.bankConfig && state.bankConfig.ifsc) || "";
+      [1, 2, 3].forEach(n => {
+        const ch = (state.tvChannels && state.tvChannels[n]) || { name: `TV ${n}`, url: "" };
+        document.getElementById(`tv${n}NameInput`).value = ch.name || `TV ${n}`;
+        document.getElementById(`tv${n}UrlInput`).value = ch.url || "";
+      });
+    }
+
+    function openAdminModal() {
+      if ("Notification" in window && Notification.permission === "default") {
+        try { Notification.requestPermission(); } catch (e) {}
+      }
+      playAlertSound(true);
+      const pin = prompt("Enter Admin PIN:");
+      if (pin === ADMIN_PIN) {
+        adminUnlocked = true;
+        try { localStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (e) {}
+        document.getElementById("adminPanel").classList.remove("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        populateAdminInputsFromState();
+        restoreAdminDraftsFromLocal();
+        renderAll();
+        showToast("Admin Unlocked (Refresh Safe)");
+      } else if (pin !== null) {
+        showToast("Wrong PIN");
+      }
+    }
+
+    function closeAdminPanel() {
+      adminUnlocked = false;
+      try { localStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+      document.getElementById("adminPanel").classList.add("hidden");
+      renderActiveRaceBoard();
+    }
+
+    function adminUpdateSelectedRaceTime() {
+      if (!isAdminViewActive()) return;
+      const race = state.races[activeRaceNo];
+      if (!race) return;
+      race.raceTime = document.getElementById("adminRaceTimeInput").value.trim().toUpperCase();
+      syncToFirebase();
+      renderVenueAndTimeBoxes();
+      renderActiveRaceBoard();
+      updateLiveClock();
+    }
+
+    function adminAddHorseToCurrentRace() {
+      if (!isAdminViewActive()) return;
+      const race = state.races[activeRaceNo];
+      if (!race) return;
+      if (!Array.isArray(race.horses)) race.horses = [];
+      const noVal = document.getElementById("newHorseNoInput").value.trim();
+      const nameVal = document.getElementById("newHorseNameInput").value.trim();
+      if (!nameVal) {
+        showToast("Enter horse name.");
+        return;
+      }
+      race.horses.push({
+        no: noVal || String(race.horses.length + 1),
+        name: nameVal,
+        winOdds: "1/1",
+        placeOdds: "1/1"
+      });
+      document.getElementById("newHorseNoInput").value = "";
+      document.getElementById("newHorseNameInput").value = "";
+      syncToFirebase();
+      renderAll();
+      showToast(`Horse '${nameVal}' (1/1) added!`);
+    }
+
+    function adminRemoveHorse(idx) {
+      if (!isAdminViewActive()) return;
+      const race = state.races[activeRaceNo];
+      if (!race || !race.horses[idx]) return;
+      race.horses.splice(idx, 1);
+      syncToFirebase();
+      renderAll();
+    }
+
+    function setRaceStatus(st) {
+      if (!isAdminViewActive()) return;
+      const race = state.races[activeRaceNo];
+      if (!race) return;
+      race.status = st;
+      syncToFirebase();
+      renderAll();
+      showToast(`Race ${race.raceNo} -> ${st}`);
+    }
+
+    function resetAllRaceOddsToOne() {
+      if (!isAdminViewActive()) return;
+      const race = state.races[activeRaceNo];
+      if (!race) return;
+      (race.horses || []).forEach(h => { h.winOdds = "1/1"; h.placeOdds = "1/1"; });
+      syncToFirebase();
+      renderAll();
+      showToast(`Race ${race.raceNo} ke sab odds 1/1 (₹1) set ho gaye!`);
+    }
+
+    function setOddsStepMode(mode) {
+      if (!isAdminViewActive()) return;
+      oddsStepMode = mode;
+      ["10p", "1rs", "2rs", "3rs"].forEach(m => {
+        const active = oddsStepMode === m;
+        const adminBtnId = m === "10p" ? "step10pBtn" : `step${m}Btn`;
+        const inlineBtnId = m === "10p" ? "inlineStep10p" : `inlineStep${m}`;
+        const aEl = document.getElementById(adminBtnId);
+        const iEl = document.getElementById(inlineBtnId);
+        if (aEl) aEl.className = "btn " + (active ? "btn-primary" : "btn-ghost");
+        if (iEl) {
+          iEl.className = "btn " + (active ? "btn-primary" : "btn-ghost");
+          iEl.style.padding = "3px 8px";
+          iEl.style.fontSize = "10px";
+        }
+      });
+    }
+
+    function renderAdminPendingRequests() {
+      const box = document.getElementById("adminPendingRequestsBox");
+      if (!box) return;
+      const pending = (state.paymentRequests || []).filter(r => r.status === "PENDING");
+      if (!pending.length) {
+        box.innerHTML = `<div style="font-size:11px; color:var(--muted);">Koi pending deposit ya withdrawal request nahi hai.</div>`;
+        return;
+      }
+      box.innerHTML = pending.map(r => {
+        const isDep = r.type === "DEPOSIT";
+        const detailLine = isDep
+          ? `<span style="color:#34d399; font-weight:800;">DEPOSIT</span> • ID: <strong>${r.userId}</strong> • Pts: <strong>${Number(r.amount).toLocaleString()}</strong> • UTR: <code>${r.utr}</code>`
+          : `<span style="color:#fbbf24; font-weight:800;">WITHDRAW</span> • ID: <strong>${r.userId}</strong> • Pts: <strong>${Number(r.amount).toLocaleString()}</strong> • UPI / A/C: <strong>${r.account}</strong>`;
+        return `
+          <div class="req-card">
+            <div>${detailLine} <span style="color:var(--muted);">(${r.time})</span></div>
+            <div class="left-shift-row">
+              <button type="button" class="btn btn-green" onclick="approvePaymentRequest('${r.id}')">Approve</button>
+              <button type="button" class="btn btn-red" onclick="rejectPaymentRequest('${r.id}')">Reject</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminEditor() {
+      if (!isAdminViewActive()) return;
+      renderAdminPendingRequests();
+
+      const raceNos = getLiveRaceNumbers();
+      const curRace = state.races[activeRaceNo];
+      if (curRace && document.activeElement !== document.getElementById("adminRaceTimeInput")) {
+        document.getElementById("adminRaceTimeInput").value = curRace.raceTime || "";
+      }
+
+      document.getElementById("adminRaceSelectorRow").innerHTML = raceNos.map(rNo => `
+        <button type="button" class="btn ${rNo === activeRaceNo ? "btn-primary" : "btn-ghost"}"
+                onclick="selectRaceNumber(${rNo}, false)">
+          R${rNo}${state.races[rNo].raceTime ? " (" + state.races[rNo].raceTime + ")" : ""} • ${(state.races[rNo].horses || []).length}H
+        </button>
+      `).join("");
+
+      const editor = document.getElementById("adminHorsesEditor");
+      if (curRace && editor) {
+        if (!curRace.horses || !curRace.horses.length) {
+          editor.innerHTML = `<div style="font-size:11px; color:var(--muted); padding:6px;">No horses in Race ${curRace.raceNo} yet.</div>`;
+        } else {
+          editor.innerHTML = curRace.horses.map((h, idx) => {
+            const loadW = getHorseLoad(curRace.raceNo, h.no, "WIN");
+            const loadP = getHorseLoad(curRace.raceNo, h.no, "PLACE");
+            return `
+              <div class="admin-horse-row">
+                <div>
+                  <strong>#${h.no} ${h.name}</strong>
+                  <button type="button" class="btn btn-red" style="padding:2px 6px; font-size:9px; margin-left:5px;" onclick="adminRemoveHorse(${idx})">Del</button>
+                  <div style="font-size:10px; color:#fbbf24;">Load W: ${loadW.toLocaleString()} | P: ${loadP.toLocaleString()}</div>
+                </div>
+                <div class="adj-group">
+                  <span style="color:#93c5fd; font-weight:700; margin-right:3px;">W:${h.winOdds}</span>
+                  <button type="button" class="adj-btn adj-minus" onclick="adminStepHorseOdds(${idx}, 'winOdds', -1)">-</button>
+                  <button type="button" class="adj-btn adj-plus" onclick="adminStepHorseOdds(${idx}, 'winOdds', 1)">+</button>
+                  <button type="button" class="preset-mini" onclick="adminSetPresetOdds(${idx}, 'winOdds', '1/1')">1/1</button>
+                  <button type="button" class="preset-mini" onclick="adminSetPresetOdds(${idx}, 'winOdds', '2/1')">2/1</button>
+                  <button type="button" class="preset-mini" onclick="adminSetPresetOdds(${idx}, 'winOdds', '5/1')">5/1</button>
+                </div>
+                <div class="adj-group">
+                  <span style="color:#fda4af; font-weight:700; margin-right:3px;">P:${h.placeOdds}</span>
+                  <button type="button" class="adj-btn adj-minus" onclick="adminStepHorseOdds(${idx}, 'placeOdds', -1)">-</button>
+                  <button type="button" class="adj-btn adj-plus" onclick="adminStepHorseOdds(${idx}, 'placeOdds', 1)">+</button>
+                  <button type="button" class="preset-mini" onclick="adminSetPresetOdds(${idx}, 'placeOdds', '1/1')">1/1</button>
+                  <button type="button" class="preset-mini" onclick="adminSetPresetOdds(${idx}, 'placeOdds', '2/1')">2/1</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      document.getElementById("totalIdsCountBadge").textContent = `${Object.keys(state.users || {}).length} IDs`;
+      if (idsLayerExpanded) renderAdminUsersTable();
+    }
+
+    function adminStepHorseOdds(horseIndex, field, dir) {
+      if (!isAdminViewActive()) return;
+      const race = state.races[activeRaceNo];
+      if (!race || !race.horses[horseIndex]) return;
+      race.horses[horseIndex][field] = adjustOddsValue(race.horses[horseIndex][field] || "1/1", dir);
+      syncToFirebase();
+      renderAll();
+    }
+
+    function adminSetPresetOdds(horseIndex, field, preset) {
+      if (!isAdminViewActive()) return;
+      const race = state.races[activeRaceNo];
+      if (!race || !race.horses[horseIndex]) return;
+      race.horses[horseIndex][field] = preset;
+      syncToFirebase();
+      renderAll();
+    }
+
+    function publishRaceResult() {
+      if (!isAdminViewActive()) return;
+      const settledNo = Number(activeRaceNo);
+      const race = state.races[settledNo];
+      if (!race) return;
+      const raw = document.getElementById("resultOrderInput").value.trim();
+      const orderNums = raw.split(/[\s,\-]+/).map(s => s.trim()).filter(Boolean);
+      if (!orderNums.length) {
+        showToast("Enter result e.g. 1-2-3");
+        return;
+      }
+      const winHorse = orderNums[0];
+      const placeHorses = orderNums.slice(0, 3);
+      race.status = "SETTLED";
+      race.resultRaw = orderNums.join("-");
+      race.winHorse = winHorse;
+      race.placeHorses = placeHorses;
+
+      state.bets.forEach(b => {
+        if (Number(b.raceNo) === settledNo && b.status === "OPEN") {
+          const user = state.users[b.userId];
+          const stake = Number(b.amount || 0);
+          const ratio = parseOddsRatio(b.lockedOdds) || 1;
+          const won = b.market === "WIN"
+            ? String(b.horseNo) === String(winHorse)
+            : placeHorses.map(String).includes(String(b.horseNo));
+
+          if (won) {
+            const profit = Math.round(stake * ratio);
+            b.status = "WON";
+            b.payoutDelta = profit;
+            if (user) {
+              user.balance = Number(user.balance || 0) + profit;
+              addLedgerEntry(user.id, `R${settledNo} #${b.horseNo} ${b.market} WON`, profit, user.balance);
+            }
+          } else {
+            b.status = "LOST";
+            b.payoutDelta = -stake;
+            if (user) {
+              user.balance = Number(user.balance || 0) - stake;
+              addLedgerEntry(user.id, `R${settledNo} #${b.horseNo} ${b.market} LOST`, -stake, user.balance);
+            }
+          }
+        }
+      });
+
+      if (!Array.isArray(state.settledRaceNos)) state.settledRaceNos = [];
+      if (!state.settledRaceNos.includes(settledNo)) state.settledRaceNos.push(settledNo);
+      delete state.races[settledNo];
+
+      const remainingNos = getLiveRaceNumbers();
+      activeRaceNo = remainingNos.length ? remainingNos[0] : 1;
+      document.getElementById("resultOrderInput").value = "";
+      closeBetSlip();
+      syncToFirebase();
+      renderAll();
+      showToast(`Race ${settledNo} ke points +/- hokar card automatic hat gaya! Baaki races live hain.`);
+    }
+
+    function refundScratchHorse() {
+      if (!isAdminViewActive()) return;
+      const race = state.races[activeRaceNo];
+      const scNo = document.getElementById("scratchHorseNoInput").value.trim();
+      if (!race || !scNo) return;
+      state.bets.forEach(b => {
+        if (Number(b.raceNo) === Number(race.raceNo) && String(b.horseNo) === String(scNo) && b.status === "OPEN") {
+          b.status = "REFUNDED";
+          b.payoutDelta = 0;
+          const user = state.users[b.userId];
+          if (user) addLedgerEntry(user.id, `R${race.raceNo} #${scNo} Scratch Refund`, 0, user.balance);
+        }
+      });
+      syncToFirebase();
+      renderAll();
+      showToast(`Scratch #${scNo} refunded.`);
+    }
+
+    function adminAdjustUserPoints(mode) {
+      if (!isAdminViewActive()) return;
+      const uid = document.getElementById("targetUserIdInput").value.trim();
+      const pts = parseInt(document.getElementById("targetUserPointsInput").value || "0", 10);
+      const note = document.getElementById("targetPointsNoteInput").value.trim();
+      if (!uid || !state.users[uid] || isNaN(pts)) {
+        showToast("Check ID and points.");
+        return;
+      }
+      const prevBal = Number(state.users[uid].balance || 0);
+      let nextBal = prevBal;
+      if (mode === "add") nextBal = prevBal + Math.abs(pts);
+      else if (mode === "sub") nextBal = prevBal - Math.abs(pts);
+      else nextBal = pts;
+
+      state.users[uid].balance = nextBal;
+      addLedgerEntry(uid, note || `Admin ${mode.toUpperCase()}`, nextBal - prevBal, nextBal);
+      syncToFirebase();
+      renderAll();
+      showToast(`${uid} balance: ${nextBal.toLocaleString()}`);
+    }
+
+    function renderAdminUsersTable() {
+      if (!isAdminViewActive()) return;
+      const q = (document.getElementById("adminIdSearchInput")?.value || "").trim().toLowerCase();
+      const allUsers = Object.values(state.users || {})
+        .sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { sensitivity: "base" }))
+        .filter(u => !q || String(u.id).toLowerCase().includes(q) || String(u.phone || "").toLowerCase().includes(q));
+
+      const box = document.getElementById("adminUsersList");
+      if (!box) return;
+      box.innerHTML = `
+        <table class="members-table">
+          <thead>
+            <tr>
+              <th>ID (A–Z)</th>
+              <th>Pass</th>
+              <th>Mobile</th>
+              <th>Points</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${allUsers.map(u => {
+              const active = u.active !== false;
+              return `
+                <tr>
+                  <td><strong>${u.id}</strong></td>
+                  <td>${u.password}</td>
+                  <td>${u.phone || "-"}</td>
+                  <td><strong style="color:#34d399;">${Number(u.balance || 0).toLocaleString()}</strong></td>
+                  <td class="left-shift-cell">
+                    <button type="button" class="btn btn-ghost" style="padding:3px 7px; font-size:10px;" onclick="selectUserForPoints('${u.id}')">Pts</button>
+                    <button type="button" class="btn ${active ? "btn-red" : "btn-green"}" style="padding:3px 7px; font-size:10px;" onclick="toggleUserActive('${u.id}')">${active ? "Block" : "On"}</button>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    restoreSavedSession();
+    renderAll();
+    pollFromFirebase();
+    setInterval(pollFromFirebase, 5000);
+  </script>
+</body>
+</html>
